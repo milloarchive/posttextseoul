@@ -157,6 +157,8 @@ body>footer{padding:14px 16px;flex-direction:column;align-items:flex-start}
 footer{border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:14px 24px;font-size:12px;color:var(--sub)}
 .fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
 .fl a,.fl button{font-size:12px;font-weight:400;color:var(--sub);background:none;border:0;padding:0;cursor:pointer}
+#biz{line-height:1.7}
+@media(min-width:601px){#biz{text-align:right}}
 .fl a:hover,.fl button:hover{color:var(--ink);text-decoration:underline}
 </style>
 <footer>
@@ -180,7 +182,7 @@ const won=n=>"₩"+n.toLocaleString("ko-KR");
 const C={
   ph:["사진 준비 중","写真準備中","图片准备中","Photo coming soon"],
   hours:"11:00 - 19:00",
-  biz:["상호 포스트텍스트 · 대표 박준재 · 서울 종로구 윤보선길 48 · © 2026 posttext","商号 posttext · 代表 Park Jun Jae · ソウル市鍾路区尹潽善キル48 · © 2026 posttext","商号 posttext · 代表 Park Jun Jae · 首尔市钟路区尹潽善路48号 · © 2026 posttext","posttext · CEO Park Jun Jae · 48 Yunboseon-gil, Jongno-gu, Seoul · © 2026 posttext"],
+  biz:["상호 포스트텍스트 · 대표 박준재<br>서울 종로구 윤보선길 48 · © 2026 posttext","商号 posttext · 代表 Park Jun Jae<br>ソウル市鍾路区尹潽善キル48 · © 2026 posttext","商号 posttext · 代表 Park Jun Jae<br>首尔市钟路区尹潽善路48号 · © 2026 posttext","posttext · CEO Park Jun Jae<br>48 Yunboseon-gil, Jongno-gu, Seoul · © 2026 posttext"],
   addr:["서울 종로구 윤보선길 48, 4층","ソウル市鍾路区尹潽善キル48、4階","首尔市钟路区尹潽善路48号 4层","4F, 48 Yunboseon-gil, Jongno-gu, Seoul"]
 };
 
@@ -349,7 +351,7 @@ const show=(scroll=true)=>{
 const setLang=l=>{
   L=LS.includes(l)?l:"ko";document.documentElement.lang=L;
   document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
-  document.getElementById("biz").textContent=t(C.biz);
+  document.getElementById("biz").innerHTML=t(C.biz);
   try{localStorage.setItem("pt-lang",L)}catch(e){}
   show(false);
 };
