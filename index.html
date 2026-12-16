@@ -261,7 +261,7 @@ const V={
    <p>${t(["알바몬 온라인 지원 또는 메일 지원 (recruit@milloarchive.com)<br>메일 제목에 지원 포지션과 이름을 적어 주세요.","アルバモンでのオンライン応募、またはメール（recruit@milloarchive.com）<br>件名に応募ポジションとお名前をご記入ください。","通过 Albamon 在线申请或发送邮件（recruit@milloarchive.com）<br>请在邮件标题中注明申请职位与姓名。","Apply on Albamon or by email (recruit@milloarchive.com).<br>Please put the position and your name in the subject line."])}</p>
    <a class="btn" href="https://recruit.milloarchive.com/" target="_blank" rel="noopener">${t(["하우스바이하우스 전체 채용 보기","HOUSE BY HOUSE 採用情報をすべて見る","查看 HOUSE BY HOUSE 全部招聘","All HOUSE BY HOUSE openings"])}</a>`,
   `<article class="job"><h2>${t(J.title)}</h2><span class="tag">${t(J.tag)}</span>
-    <div class="jg"><div><div class="ls">${J.key.map(([k,v])=>`<div><span><b>${t(k)}</b></span><span style="white-space:normal;text-align:right">${t(v)}</span></div>`).join("")}</div>
+    <div class="jg"><div><div class="ls">${J.key.map(([k,v])=>`<div><span style="flex:none;white-space:nowrap"><b>${t(k)}</b></span><span style="flex:1;white-space:normal;text-align:right">${t(v)}</span></div>`).join("")}</div>
       <p style="margin:18px 0 0"><a class="btn dk" href="https://www.albamon.com/jobs/detail/120782197" target="_blank" rel="noopener">${t(["알바몬에서 지원하기","アルバモンで応募する","在 Albamon 申请","Apply on Albamon"])}</a><a class="btn" href="${mailHref}">${t(["메일로 지원하기","メールで応募する","通过邮件申请","Apply by email"])}</a></p>
       <p class="ex">${t(["2026.12.14 등록 · 상시 모집","2026.12.14 掲載・随時募集","2026.12.14 发布 · 常年招聘","Posted 2026.12.14 · open until filled"])}</p></div>
     <div class="jd">${J.sec.map(([h,li],i)=>`<div class="${i>=3?"full":""}"><h4>${t(h)}</h4><ul>${li.map(x=>`<li>${t(x)}</li>`).join("")}</ul></div>`).join("")}</div></div></article>`)}
