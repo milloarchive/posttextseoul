@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>posttext 홈페이지 시안</title>
+<meta name="claude:search" content="카페 posttext 공식 홈페이지 시안. 메뉴, 원두, 매장 위치, 굿즈를 큰 글씨로 한 페이지에 정리한 카페 소개 사이트. 흰 종이 바탕에 메모지처럼 붙인 노란 포인트와 검은 활자로 구성된 미니멀한 카페 웹사이트.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#141413);--ink:light-dark(#151514,#f1efe8);--sub:light-dark(#6d6b64,#a6a399);--line:light-dark(#dedbd1,#33322e);--note:#f3dc4a;--noteink:#151514;--card:light-dark(#ffffff,#1d1c1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,112px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(40px,7vw,88px);line-height:1;letter-spacing:-.04em;font-weight:800;margin:0 0 .5em}
+.ex{font-size:13px;color:var(--sub);margin:0 0 28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+*,button,input,select,textarea,svg text{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif!important}
+html.lock body>*:not(#gate){display:none!important}
+#gate{display:none}
+html.lock #gate{display:grid;place-items:center;min-height:100vh;padding:24px;background:var(--note);color:var(--noteink)}
+#gate form{width:min(100%,380px);display:grid;gap:14px}
+#gate b{font-size:clamp(56px,14vw,96px);font-weight:800;letter-spacing:-.06em;line-height:.9}
+#gate p{margin:0 0 10px;font-size:16px}
+#gate input{font-size:16px;min-height:52px;padding:0 16px;border:2px solid var(--noteink);background:#fffdf2;color:var(--noteink)}
+#gate button{font-size:16px;font-weight:700;min-height:52px;border:0;background:var(--noteink);color:#fbfaf6;cursor:pointer}
+#gate small{min-height:1.4em;font-size:14px}
+</style>
+<script>{let ok=false;try{ok=sessionStorage.getItem("pt-open")==="1"}catch(e){}if(!ok)document.documentElement.classList.add("lock")}</script>
+</head>
+<body>
+<div id="gate"><form id="gform">
+  <b>posttext</b>
+  <p>오픈 준비 중입니다. 비밀번호를 입력해 주세요.</p>
+  <input id="gpw" type="password" autocomplete="off" placeholder="비밀번호" aria-label="비밀번호">
+  <button type="submit">들어가기</button>
+  <small id="gmsg" role="status"></small>
+</form></div>
+<script>{
+const H="4d28255";
+const h=s=>{let x=0x811c9dc5;for(const c of new TextEncoder().encode(s)){x^=c;x=Math.imul(x,0x01000193)>>>0}return x.toString(16)};
+document.getElementById("gform").addEventListener("submit",e=>{e.preventDefault();
+  if(h(document.getElementById("gpw").value)===H){try{sessionStorage.setItem("pt-open","1")}catch(_){}document.documentElement.classList.remove("lock")}
+  else document.getElementById("gmsg").textContent="비밀번호가 맞지 않습니다.";});
+}</script>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);max-width:none}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.04em;text-decoration:none}
+nav{display:flex;gap:clamp(14px,3vw,36px);font-size:15px;font-weight:600}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+</style>
+<header><div class="in">
+  <a class="logo" href="#top">posttext</a>
+  <nav><a href="#menu">메뉴</a><a href="#beans">원두</a><a href="#store">매장</a><a href="#goods">굿즈</a></nav>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:min(78vh,760px)}
+.hero h1{font-size:clamp(64px,12vw,168px);line-height:.9;letter-spacing:-.06em;font-weight:800;margin:0 0 28px}
+.hero p{font-size:clamp(17px,1.6vw,21px);max-width:30em;margin:0 0 32px;color:var(--ink)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;color:var(--sub)}
+.hero .meta b{color:var(--ink);font-weight:700;margin-right:8px}
+.art{width:100%;height:auto;display:block}
+@media(max-width:780px){.hero{grid-template-columns:1fr;min-height:0}.art{max-width:440px;margin:0 auto}}
+</style>
+<section class="band" id="top"><div class="in hero">
+  <div>
+    <h1>post<br>text</h1>
+    <p>쓰고, 붙이고, 머무는 곳. 하루의 짧은 메모처럼 일상 사이에 가볍게 붙는 커피를 내립니다.</p>
+    <div class="meta"><span><b>안국</b>종로구 윤보선길 48, 4층</span><span><b>영업</b>매일 11:00–21:00</span></div>
+  </div>
+  <svg class="art" viewBox="0 0 520 520" role="img" aria-label="메모지가 붙은 커피잔 일러스트">
+    <rect x="0" y="0" width="520" height="520" fill="var(--card)"/>
+    <ellipse cx="262" cy="430" rx="190" ry="26" fill="var(--line)"/>
+    <ellipse cx="255" cy="408" rx="168" ry="34" fill="#e9e5d8"/>
+    <ellipse cx="255" cy="402" rx="138" ry="24" fill="#f6f3ea"/>
+    <path d="M146 190 Q146 380 255 392 Q364 380 364 190 Z" fill="#f7f5ef"/>
+    <path d="M300 190 Q300 372 255 392 Q364 380 364 190 Z" fill="#e4e0d3"/>
+    <path d="M364 228 q66 0 66 52 q0 54 -78 60 l2 -22 q52 -6 52 -38 q0 -30 -44 -30 Z" fill="#ebe7dc"/>
+    <ellipse cx="255" cy="190" rx="109" ry="26" fill="#ffffff"/>
+    <ellipse cx="255" cy="194" rx="96" ry="20" fill="#5a3a22"/>
+    <ellipse cx="248" cy="192" rx="44" ry="8" fill="#8a5c38"/>
+    <g transform="rotate(-8 330 130)">
+      <rect x="250" y="58" width="150" height="142" fill="#d8c23d"/>
+      <rect x="246" y="52" width="150" height="142" fill="var(--note)"/>
+      <rect x="246" y="52" width="150" height="26" fill="#e6cf3c"/>
+      <path d="M268 112 h96 M268 134 h70 M268 156 h84" stroke="#151514" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <text x="40" y="486" font-family="Pretendard,sans-serif" font-size="16" font-weight="600" fill="var(--sub)">posttext seoul — anguk</text>
+  </svg>
+</div></section>
+
+<style>
+#menu{background:var(--ink);color:var(--bg)}
+#menu .ex{color:color-mix(in srgb,var(--bg) 60%,transparent)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.tabs button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);background:transparent;color:var(--bg);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--note);color:var(--noteink);border-color:var(--note)}
+.tabs button:focus-visible{outline:3px solid var(--note);outline-offset:2px}
+.mlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,6vw,96px)}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 18%,transparent)}
+.mrow b{display:block;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em;line-height:1.2}
+.mrow small{display:block;font-size:14px;color:color-mix(in srgb,var(--bg) 60%,transparent);margin-top:4px}
+.mrow span{font-size:clamp(18px,2vw,24px);font-weight:600;white-space:nowrap}
+.mrow em{font-style:normal;font-size:12px;font-weight:700;background:var(--note);color:var(--noteink);padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
+@media(max-width:700px){.mlist{grid-template-columns:1fr}}
+</style>
+<section class="band" id="menu"><div class="in">
+  <h2>Menu</h2>
+  <p class="ex">시안용 예시 메뉴와 가격입니다. 확정 메뉴표를 주시면 교체합니다.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="mlist" id="mlist"></div>
+</div></section>
+
+<style>
+.beans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.bean{background:var(--card);border:1px solid var(--line);padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:18px}
+.bean .tag{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 10px;background:var(--note);color:var(--noteink)}
+.bean h3{font-size:clamp(26px,2.8vw,36px);letter-spacing:-.03em;line-height:1.1;margin:0}
+.bean dl{margin:0;display:grid;grid-template-columns:5.5em 1fr;gap:8px 12px;font-size:15px}
+.bean dt{color:var(--sub)}.bean dd{margin:0;font-weight:600}
+.notes{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.roast{font-size:13px;color:var(--sub)}
+.roast i{display:block;height:8px;background:var(--line);margin-top:8px;position:relative}
+.roast i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--ink)}
+.roast div{display:flex;justify-content:space-between;margin-top:6px}
+@media(max-width:900px){.beans{grid-template-columns:1fr}}
+</style>
+<section class="band" id="beans"><div class="in">
+  <h2>Beans</h2>
+  <p class="ex">시안용 예시 원두 정보입니다. 산지·가공·컵노트를 받으면 교체합니다.</p>
+  <div class="beans" id="beanlist"></div>
+</div></section>
+
+<style>
+#store{background:var(--note);color:var(--noteink)}
+.store{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
+.store h3{font-size:clamp(30px,3.6vw,48px);letter-spacing:-.04em;line-height:1.05;margin:0 0 24px}
+.info{display:grid;grid-template-columns:5em 1fr;gap:14px 16px;font-size:17px;margin:0 0 32px}
+.info dt{font-weight:700}.info dd{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btns a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--noteink);color:#fbfaf6;text-decoration:none;font-weight:700}
+.btns a+a{background:transparent;color:var(--noteink);border:2px solid var(--noteink)}
+.floors{border-top:2px solid var(--noteink)}
+.floor{display:grid;grid-template-columns:3.5em 1fr;align-items:center;padding:18px 0;border-bottom:1px solid rgba(21,21,20,.25);font-size:clamp(18px,2vw,24px);font-weight:700;letter-spacing:-.02em}
+.floor span{font-size:15px;font-weight:600;opacity:.6}
+.floor.here{background:#151514;color:var(--note);padding-inline:14px;margin-inline:-14px}
+.floor.here span{opacity:1}
+@media(max-width:780px){.store{grid-template-columns:1fr}}
+</style>
+<section class="band" id="store"><div class="in">
+  <h2>Store</h2>
+  <div class="store">
+    <div>
+      <h3>posttext 안국</h3>
+      <dl class="info">
+        <dt>주소</dt><dd>서울 종로구 윤보선길 48<br>하우스바이하우스 안국 4층</dd>
+        <dt>영업</dt><dd>매일 11:00–21:00 (예시)</dd>
+        <dt>문의</dt><dd>인스타그램 DM</dd>
+      </dl>
+      <div class="btns">
+        <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%9C%A4%EB%B3%B4%EC%84%A0%EA%B8%B8%2048" target="_blank" rel="noopener">네이버 지도</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">인스타그램</a>
+      </div>
+    </div>
+    <div class="floors" aria-label="건물 층별 안내">
+      <div class="floor here">4F<div>posttext <span>— 카페</span></div></div>
+      <div class="floor">3F<div>aetoa</div></div>
+      <div class="floor">2F<div>MILLO WOMEN</div></div>
+      <div class="floor">1F<div>milloarchive</div></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.goods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.good{border-top:2px solid var(--ink);padding-top:16px}
+.good svg{width:100%;height:auto;display:block;background:var(--card);margin-bottom:14px}
+.good b{display:block;font-size:19px;letter-spacing:-.02em}
+.good span{font-size:14px;color:var(--sub)}
+@media(max-width:900px){.goods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="goods"><div class="in">
+  <h2>Goods</h2>
+  <p class="ex">시안용 예시 상품입니다. 현재는 매장에서만 판매하는 것으로 표기했습니다.</p>
+  <div class="goods" id="goodlist"></div>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:var(--bg)}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+.foot .big{font-size:clamp(44px,8vw,96px);font-weight:800;letter-spacing:-.05em;line-height:.9}
+.foot h4{font-size:14px;margin:0 0 12px;color:color-mix(in srgb,var(--bg) 60%,transparent)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:16px;font-weight:600}
+.foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
+.biz{margin-top:48px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent);font-size:13px;color:color-mix(in srgb,var(--bg) 60%,transparent)}
+@media(max-width:700px){.foot{grid-template-columns:1fr 1fr}.foot .big{grid-column:1/-1}}
+</style>
+<footer class="band"><div class="in">
+  <div class="foot">
+    <div class="big">posttext</div>
+    <div><h4>바로가기</h4><ul><li><a href="#menu">메뉴</a></li><li><a href="#beans">원두</a></li><li><a href="#store">매장</a></li><li><a href="#goods">굿즈</a></li></ul></div>
+    <div><h4>함께하기</h4><ul><li><a href="https://recruit.milloarchive.com" target="_blank" rel="noopener">RECRUIT</a></li><li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li>posttextseoul.com</li></ul></div>
+  </div>
+  <div class="biz">상호 포스트텍스트 · 대표 박준재 · 사업자등록번호 입력 예정 · 서울 종로구 윤보선길 48</div>
+</div></footer>
+
+<script>
+{
+const menu={
+  Coffee:[["아메리카노","americano",5000],["카페 라떼","cafe latte",5500],["포스트텍스트 라떼","posttext latte",6500,"시그니처"],["필터 커피","filter coffee",7000],["아인슈페너","einspänner",6500],["플랫 화이트","flat white",5800]],
+  "Non-coffee":[["말차 라떼","matcha latte",6500],["초콜릿 라떼","chocolate latte",6000],["유자 에이드","yuja ade",6500],["밀크티","milk tea",6000]],
+  Tea:[["얼그레이","earl grey",5500],["캐모마일","chamomile (카페인 프리)",5500],["보리차","roasted barley tea",5000]],
+  "Beer & Wine":[["하우스 와인 글라스","house wine",9000],["생맥주","draft beer",8000],["하이볼","highball",9000]],
+  Dessert:[["버터 바","butter bar",4500],["바스크 치즈케이크","basque cheesecake",7500],["스콘","scone",4000]]
+};
+const beans=[
+  {tag:"시그니처 블렌드",name:"posttext blend",o:"브라질 · 콜롬비아",p:"내추럴 · 워시드",u:"라떼 · 아메리카노",n:"다크초콜릿, 견과, 흑설탕",r:70},
+  {tag:"싱글 오리진",name:"에티오피아 예가체프",o:"에티오피아",p:"워시드",u:"필터 커피",n:"자스민, 레몬, 홍차",r:30},
+  {tag:"싱글 오리진",name:"과테말라 안티구아",o:"과테말라",p:"워시드",u:"필터 · 드립백",n:"밀크초콜릿, 오렌지, 캐러멜",r:50}
+];
+const goods=[["원두 200g","매장 판매","bag"],["드립백 10입","매장 판매","drip"],["posttext 머그","매장 판매","mug"],["텀블러","매장 판매","tumbler"]];
+const won=n=>"₩"+n.toLocaleString("ko-KR");
+const tabs=document.getElementById("tabs"),list=document.getElementById("mlist");
+const show=k=>{
+  tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k));
+  list.innerHTML=menu[k].map(([ko,en,p,t])=>`<div class="mrow"><div><b>${ko}${t?`<em>${t}</em>`:""}</b><small>${en}</small></div><span>${won(p)}</span></div>`).join("");
+};
+tabs.innerHTML=Object.keys(menu).map(k=>`<button role="tab" data-k="${k}">${k}</button>`).join("");
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.k)});
+show("Coffee");
+document.getElementById("beanlist").innerHTML=beans.map(b=>`<article class="bean"><span class="tag">${b.tag}</span><h3>${b.name}</h3><dl><dt>산지</dt><dd>${b.o}</dd><dt>가공</dt><dd>${b.p}</dd><dt>추천</dt><dd>${b.u}</dd></dl><div class="notes">${b.n}</div><div class="roast">로스팅<i style="--w:${b.r}%"></i><div><span>라이트</span><span>다크</span></div></div></article>`).join("");
+const pic={
+  bag:'<path d="M60 40h80l10 120H50z" fill="#d9d3c3"/><path d="M60 40h80l-4 18H64z" fill="#c5bea9"/><rect x="74" y="80" width="52" height="34" fill="#f3dc4a"/>',
+  drip:'<rect x="62" y="44" width="76" height="104" fill="#ebe7dc"/><path d="M62 44h76v16H62z" fill="#d5cfbf"/><rect x="78" y="88" width="44" height="26" fill="#f3dc4a"/>',
+  mug:'<path d="M56 60h76v80q0 14-14 14H70q-14 0-14-14z" fill="#f4f1e9"/><path d="M132 78q28 0 28 26t-28 26v-12q14 0 14-14t-14-14z" fill="#e3ded1"/><rect x="74" y="92" width="38" height="24" fill="#f3dc4a"/>',
+  tumbler:'<path d="M70 40h60l-8 120H78z" fill="#2b2a27"/><rect x="66" y="32" width="68" height="14" rx="4" fill="#151514"/><rect x="86" y="88" width="28" height="22" fill="#f3dc4a"/>'
+};
+document.getElementById("goodlist").innerHTML=goods.map(([n,s,k])=>`<div class="good"><svg viewBox="0 0 200 190" aria-hidden="true"><ellipse cx="100" cy="168" rx="60" ry="8" fill="var(--line)"/>${pic[k]}</svg><b>${n}</b><span>${s}</span></div>`).join("");
+}
+</script>
+</body>
+</html>
