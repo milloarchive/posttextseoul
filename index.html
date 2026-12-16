@@ -42,8 +42,8 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
 <style>
 .view{display:none}
 .view.on{display:block}
-#home.on{display:grid;place-items:center;min-height:calc(100vh - 57px - 49px)}
-#home svg{width:150px;height:auto;display:block}
+#v-home.on{display:grid;place-items:center;min-height:calc(100vh - 57px - 49px)}
+#v-home svg{width:150px;height:auto;display:block}
 .ttl{border-bottom:1px solid var(--ink);padding:16px 24px}
 .ttl h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
 .lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding:20px 24px 48px}
@@ -59,7 +59,7 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
 .ls{border-top:1px solid #9a9a9a}
 .ls div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #b9b9b9;font-size:13px}
 .ls b{font-weight:600}.ls small{color:var(--sub);font-size:12px;margin-left:4px}
-.ls span{font-weight:700;white-space:nowrap}
+.ls span{font-weight:700;white-space:nowrap}.ls span:first-child{flex:1;white-space:normal}
 .ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;align-content:start}
 .ph figure{margin:0;font-size:12px;line-height:1.4}
 .ph i{display:grid;place-items:center;aspect-ratio:1;background:var(--ph);color:#a3a3a3;font-style:normal;font-size:11px;margin-bottom:8px}
@@ -69,9 +69,9 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
 @media(max-width:620px){.pn{grid-template-columns:1fr;gap:18px}.cnt{grid-column:1}}
 </style>
 <main>
-  <section id="home" class="view" aria-label="posttext"><svg viewBox="0 0 838 217" role="img" aria-label="posttext"><use href="#lg"/></svg></section>
+  <section id="v-home" class="view" aria-label="posttext"><svg viewBox="0 0 838 217" role="img" aria-label="posttext"><use href="#lg"/></svg></section>
 
-  <section id="brand" class="view">
+  <section id="v-brand" class="view">
     <div class="ttl"><h1>Brand Information</h1></div>
     <div class="lay">
       <div class="intro">
@@ -84,7 +84,7 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
     </div>
   </section>
 
-  <section id="menu" class="view">
+  <section id="v-menu" class="view">
     <div class="ttl"><h1>Menu</h1></div>
     <div class="lay">
       <div class="intro">
@@ -99,7 +99,7 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
     </div>
   </section>
 
-  <section id="location" class="view">
+  <section id="v-location" class="view">
     <div class="ttl"><h1>Location</h1></div>
     <div class="lay">
       <div class="intro">
@@ -115,7 +115,7 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
     </div>
   </section>
 
-  <section id="goods" class="view">
+  <section id="v-goods" class="view">
     <div class="ttl"><h1>Goods</h1></div>
     <div class="lay">
       <div class="intro">
@@ -127,7 +127,7 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
     </div>
   </section>
 
-  <section id="music" class="view">
+  <section id="v-music" class="view">
     <div class="ttl"><h1>Music</h1></div>
     <div class="lay">
       <div class="intro">
@@ -139,7 +139,7 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
     </div>
   </section>
 
-  <section id="archives" class="view">
+  <section id="v-archives" class="view">
     <div class="ttl"><h1>Archives</h1></div>
     <div class="lay">
       <div class="intro">
@@ -201,7 +201,7 @@ document.getElementById("archP").innerHTML=
 const views=["brand","menu","location","goods","music","archives"];
 const show=()=>{
   const h=location.hash.slice(1);const v=views.includes(h)?h:"home";
-  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===v));
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
   document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   window.scrollTo(0,0);
 };
