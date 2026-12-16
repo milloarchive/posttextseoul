@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>posttext</title>
-<meta name="claude:search" content="카페 posttext 공식 홈페이지. 첫 화면은 가운데 작은 로고만 있고, 상단 메뉴로 브랜드 소개, 메뉴, 위치, 굿즈, 음악, 아카이브 페이지를 하나씩 넘겨 보는 미니멀한 흰 바탕 카페 웹사이트. 왼쪽 소개글과 오른쪽 회색 패널에 메뉴 목록과 사진 자리를 둔 구성.">
+<meta name="claude:search" content="카페 posttext 공식 홈페이지. 첫 화면은 가운데 작은 로고만 있고, 상단 메뉴로 브랜드 소개, 메뉴, 위치, 굿즈, 음악, 아카이브 페이지를 하나씩 넘겨 보는 미니멀한 흰 바탕 카페 웹사이트. 한국어, 일본어, 중국어, 영어 4개 국어 전환과 카페 채용 공고 페이지가 있습니다.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard-jp@1.3.9/dist/web/static/pretendard-jp.min.css">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#111;--sub:#777;--line:#d9d9d9;--panel:#ececec;--ph:#dcdcdc}
-*{box-sizing:border-box;min-width:0;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif!important}
+*{box-sizing:border-box;min-width:0;font-family:Pretendard,"Pretendard JP","Apple SD Gothic Neo","Malgun Gothic","PingFang SC","Microsoft YaHei",sans-serif!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;word-break:keep-all;display:flex;flex-direction:column;overflow-x:clip}
+html[lang=ja] body,html[lang=zh] body{word-break:normal;line-break:strict}
 a{color:inherit;text-decoration:none}
 main{flex:1}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -24,19 +25,25 @@ main{flex:1}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ink);display:flex;align-items:stretch;min-height:56px}
 .logo{display:flex;align-items:center;padding:0 24px;border-right:1px solid var(--ink)}
 .logo svg{width:104px;height:auto;display:block}
-nav{display:flex;flex-wrap:wrap;align-items:stretch;flex:1}
-nav a{display:flex;align-items:center;padding:0 20px;font-size:14px;font-weight:600;border-right:1px solid var(--line);min-height:56px;white-space:nowrap}
-nav a:hover{background:#f5f5f5}
-nav a[aria-current=page]{background:var(--ink);color:#fff}
-.util{display:flex;align-items:center;gap:20px;padding:0 24px;font-size:13px;font-weight:600}
-@media(max-width:900px){header{flex-wrap:wrap}.logo{border-right:0;border-bottom:1px solid var(--line);width:100%;min-height:52px}.util{display:none}nav{overflow-x:auto;flex-wrap:nowrap}nav a{min-height:46px;padding:0 16px}}
+#nav{display:flex;flex-wrap:wrap;align-items:stretch;flex:1}
+#nav a{display:flex;align-items:center;padding:0 20px;font-size:14px;font-weight:600;border-right:1px solid var(--line);min-height:56px;white-space:nowrap}
+#nav a:hover{background:#f5f5f5}
+#nav a[aria-current=page]{background:var(--ink);color:#fff}
+.lang{display:flex;align-items:center;padding:0 16px}
+.lang button{font-size:13px;font-weight:500;color:var(--sub);background:none;border:0;padding:0 8px;min-height:44px;cursor:pointer}
+.lang button+button{border-left:1px solid var(--line)}
+.lang button[aria-pressed=true]{color:var(--ink);font-weight:800}
+.lang button:focus-visible{outline:2px solid var(--ink)}
+@media(max-width:900px){header{flex-wrap:wrap}.logo{border-right:0;border-bottom:1px solid var(--line);flex:1;min-height:52px}.lang{border-bottom:1px solid var(--line)}#nav{width:100%;overflow-x:auto;flex-wrap:nowrap}#nav a{min-height:46px;padding:0 16px}}
 </style>
 <header>
-  <a class="logo" href="#" aria-label="posttext 홈"><svg viewBox="0 0 838 217"><use href="#lg"/></svg></a>
+  <a class="logo" href="#" aria-label="posttext"><svg viewBox="0 0 838 217"><use href="#lg"/></svg></a>
   <nav id="nav">
     <a href="#brand">Brand Information</a><a href="#menu">Menu</a><a href="#location">Location</a><a href="#goods">Goods</a><a href="#music">Music</a><a href="#archives">Archives</a>
   </nav>
-  <div class="util"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="lang" id="lang" role="group" aria-label="Language">
+    <button data-l="ko">KR</button><button data-l="ja">JP</button><button data-l="zh">CN</button><button data-l="en">EN</button>
+  </div>
 </header>
 
 <style>
@@ -47,11 +54,12 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
 .ttl{border-bottom:1px solid var(--ink);padding:16px 24px}
 .ttl h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
 .lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding:20px 24px 48px}
-.intro{max-width:340px;font-size:14px}
+.intro{max-width:340px}
 .intro p{margin:0 0 22px}
 .intro h3{margin:0;font-size:14px;font-weight:800}
-.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #999;font-size:13px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #999;font-size:13px;margin:0 6px 8px 0;background:#fff}
 .btn:hover{border-color:var(--ink)}
+.btn.dk{background:var(--ink);color:#fff;border-color:var(--ink)}
 .ex{font-size:12px;color:var(--sub)}
 .panels{display:grid;gap:16px}
 .pn{background:var(--panel);padding:20px 18px;display:grid;grid-template-columns:minmax(0,232px) minmax(0,1fr);gap:clamp(24px,7vw,96px)}
@@ -59,154 +67,229 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
 .ls{border-top:1px solid #9a9a9a}
 .ls div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #b9b9b9;font-size:13px}
 .ls b{font-weight:600}.ls small{color:var(--sub);font-size:12px;margin-left:4px}
-.ls span{font-weight:700;white-space:nowrap}.ls span:first-child{flex:1;white-space:normal}
+.ls span{font-weight:700;white-space:nowrap}.ls span:first-child{flex:1;white-space:normal;font-weight:400}
 .ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;align-content:start}
 .ph figure{margin:0;font-size:12px;line-height:1.4}
-.ph i{display:grid;place-items:center;aspect-ratio:1;background:var(--ph);color:#a3a3a3;font-style:normal;font-size:11px;margin-bottom:8px}
+.ph i{display:grid;place-items:center;aspect-ratio:1;background:var(--ph);color:#a3a3a3;font-style:normal;font-size:11px;margin-bottom:8px;text-align:center;padding:6px}
 .ph figcaption small{display:block;color:var(--sub)}
-.cnt{font-size:12px;margin-top:14px;grid-column:2}
+.cnt{font-size:12px;margin:14px 0 0}
+.job{background:var(--panel);padding:20px 18px}
+.job h2{margin:0 0 6px;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.job .tag{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--ink);padding:1px 8px;margin-bottom:16px}
+.jg{display:grid;grid-template-columns:minmax(0,232px) minmax(0,1fr);gap:clamp(24px,7vw,96px)}
+.jd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;font-size:13px}
+.jd h4{margin:0 0 6px;font-size:13px;font-weight:800;border-bottom:1px solid #9a9a9a;padding-bottom:6px}
+.jd ul{margin:0;padding-left:16px}.jd li{margin:2px 0}
+.jd .full{grid-column:1/-1}
 @media(max-width:900px){.lay{grid-template-columns:1fr}.intro{max-width:none}}
-@media(max-width:620px){.pn{grid-template-columns:1fr;gap:18px}.cnt{grid-column:1}}
+@media(max-width:620px){.pn,.jg{grid-template-columns:1fr;gap:18px}.jd{grid-template-columns:1fr}}
 </style>
 <main>
-  <section id="v-home" class="view" aria-label="posttext"><svg viewBox="0 0 838 217" role="img" aria-label="posttext"><use href="#lg"/></svg></section>
-
-  <section id="v-brand" class="view">
-    <div class="ttl"><h1>Brand Information</h1></div>
-    <div class="lay">
-      <div class="intro">
-        <p>posttext는 '쓰고, 붙인다'는 뜻에서 출발한 카페입니다. 하루 사이에 짧은 메모를 붙이듯, 일상 어디서든 쉽게 찾고 편하게 머무를 수 있는 공간을 만듭니다.</p>
-        <h3>PLACE</h3>
-        <p>안국 · 서울 종로구 윤보선길 48, 4층</p>
-        <p class="ex">브랜드 소개 문장은 시안용 예시입니다.</p>
-      </div>
-      <div class="panels" id="brandP"></div>
-    </div>
-  </section>
-
-  <section id="v-menu" class="view">
-    <div class="ttl"><h1>Menu</h1></div>
-    <div class="lay">
-      <div class="intro">
-        <p>매일 내리는 필터 커피와 posttext 블렌드 원두로 만든 커피, 가벼운 디저트와 저녁의 와인·맥주까지 준비합니다.</p>
-        <h3>OPENING HOURS</h3>
-        <p>11:00–21:00 Mon to Sun</p>
-        <p>주류는 매장에서만 주문 가능합니다.<br>테이크아웃 가능합니다.</p>
-        <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">인스타그램에서 사진 메뉴 보기</a>
-        <p class="ex" style="margin-top:20px">메뉴·가격·영업시간은 시안용 예시입니다.</p>
-      </div>
-      <div class="panels" id="menuP"></div>
-    </div>
-  </section>
-
-  <section id="v-location" class="view">
-    <div class="ttl"><h1>Location</h1></div>
-    <div class="lay">
-      <div class="intro">
-        <h3>posttext 안국</h3>
-        <p>서울 종로구 윤보선길 48<br>하우스바이하우스 안국 4층</p>
-        <h3>OPENING HOURS</h3>
-        <p>11:00–21:00 Mon to Sun (예시)</p>
-        <h3>CONTACT</h3>
-        <p>인스타그램 DM</p>
-        <a class="btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%9C%A4%EB%B3%B4%EC%84%A0%EA%B8%B8%2048" target="_blank" rel="noopener">네이버 지도에서 보기</a>
-      </div>
-      <div class="panels" id="locP"></div>
-    </div>
-  </section>
-
-  <section id="v-goods" class="view">
-    <div class="ttl"><h1>Goods</h1></div>
-    <div class="lay">
-      <div class="intro">
-        <p>매장에서 쓰는 원두와 드립백, 일상에서 함께 쓰는 머그와 텀블러를 소개합니다.</p>
-        <p>현재 모든 굿즈는 매장에서만 판매합니다.</p>
-        <p class="ex">상품명·가격은 시안용 예시입니다.</p>
-      </div>
-      <div class="panels" id="goodsP"></div>
-    </div>
-  </section>
-
-  <section id="v-music" class="view">
-    <div class="ttl"><h1>Music</h1></div>
-    <div class="lay">
-      <div class="intro">
-        <p>posttext 매장에 흐르는 음악을 시간대별 플레이리스트로 나눴습니다. 매장에서 들은 곡을 집에서도 이어 들어 보세요.</p>
-        <a class="btn" href="https://open.spotify.com/" target="_blank" rel="noopener">Spotify에서 듣기</a>
-        <p class="ex" style="margin-top:20px">플레이리스트 이름과 곡은 시안용 예시입니다.</p>
-      </div>
-      <div class="panels" id="musicP"></div>
-    </div>
-  </section>
-
-  <section id="v-archives" class="view">
-    <div class="ttl"><h1>Archives</h1></div>
-    <div class="lay">
-      <div class="intro">
-        <p>posttext에서 있었던 일들을 기록합니다. 오픈, 시즌 메뉴, 협업과 작은 행사까지 차곡차곡 붙여 둡니다.</p>
-        <p class="ex">기록 내용은 시안용 예시입니다.</p>
-      </div>
-      <div class="panels" id="archP"></div>
-    </div>
-  </section>
+  <section id="v-home" class="view on" aria-label="posttext"><svg viewBox="0 0 838 217" role="img" aria-label="posttext"><use href="#lg"/></svg></section>
+  <section id="v-brand" class="view"></section>
+  <section id="v-menu" class="view"></section>
+  <section id="v-location" class="view"></section>
+  <section id="v-goods" class="view"></section>
+  <section id="v-music" class="view"></section>
+  <section id="v-archives" class="view"></section>
+  <section id="v-recruit" class="view"></section>
 </main>
 
 <style>
-footer{border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:14px 24px;font-size:12px}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;flex:none}
-footer nav a{display:inline;padding:0;border:0;min-height:0;font-size:12px;font-weight:700}
-footer nav a:hover{background:none;text-decoration:underline}
-footer span{color:var(--sub)}
+footer{border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:14px 24px;font-size:12px;color:var(--sub)}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.fl a,.fl button{font-size:12px;font-weight:400;color:var(--sub);background:none;border:0;padding:0;cursor:pointer}
+.fl a:hover,.fl button:hover{color:var(--ink);text-decoration:underline}
 </style>
 <footer>
-  <nav aria-label="하단 메뉴"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://recruit.milloarchive.com" target="_blank" rel="noopener">Recruit</a><a href="#location">Contact</a></nav>
-  <span>상호 포스트텍스트 · 대표 박준재 · 서울 종로구 윤보선길 48 · © 2026 posttext</span>
+  <div class="fl">
+    <a href="https://www.instagram.com/posttext.seoul/" target="_blank" rel="noopener">Instagram</a>
+    <a href="#recruit">Recruit</a>
+    <span id="ct"><button type="button" id="ctb">Contact</button></span>
+  </div>
+  <span id="biz"></span>
 </footer>
 
 <script>
 {
+const IG="https://www.instagram.com/posttext.seoul/";
+const MAIL="contact@posttextseoul.com";
+const LS=["ko","ja","zh","en"];
+let L="ko";
+const t=x=>Array.isArray(x)?x[LS.indexOf(L)]:x;
 const won=n=>"₩"+n.toLocaleString("ko-KR");
-const row=(ko,en,p)=>`<div><span style="font-weight:400"><b>${ko}</b>${en?`<small>${en}</small>`:""}</span>${p==null?"":`<span>${typeof p==="number"?won(p):p}</span>`}</div>`;
-const pics=items=>`<div><div class="ph">${items.map(([ko,en])=>`<figure><i>사진 준비 중</i><figcaption>${ko}${en?`<small>${en}</small>`:""}</figcaption></figure>`).join("")}</div><p class="cnt">1 / 1</p></div>`;
-const panel=(h,rows,ph)=>`<article class="pn"><div><h2>${h}</h2><div class="ls">${rows.map(r=>row(...r)).join("")}</div></div>${ph??pics(rows)}</article>`;
 
-const menu={
-  "Coffee":[["아메리카노","americano",5000],["카페 라떼","cafe latte",5500],["포스트텍스트 라떼","posttext latte",6500],["필터 커피","filter coffee",7000],["아인슈페너","einspänner",6500]],
-  "Non-coffee":[["말차 라떼","matcha latte",6500],["초콜릿 라떼","chocolate latte",6000],["유자 에이드","yuja ade",6500],["밀크티","milk tea",6000]],
-  "Tea":[["얼그레이","earl grey",5500],["캐모마일 (카페인 프리)","chamomile (caffeine-free)",5500],["보리차","roasted barley tea",5000]],
-  "Beer & Wine":[["하우스 와인","house wine (glass)",9000],["생맥주","draft beer",8000],["하이볼","highball",9000]],
-  "Dessert":[["버터 바","butter bar",4500],["바스크 치즈케이크","basque cheesecake",7500],["스콘","scone",4000]]
+const C={
+  ph:["사진 준비 중","写真準備中","图片准备中","Photo coming soon"],
+  hours:"11:00–21:00 Mon to Sun",
+  biz:["상호 포스트텍스트 · 대표 박준재 · 서울 종로구 윤보선길 48 · © 2026 posttext","商号 posttext · 代表 Park Jun Jae · ソウル市鍾路区尹潽善キル48 · © 2026 posttext","商号 posttext · 代表 Park Jun Jae · 首尔市钟路区尹潽善路48号 · © 2026 posttext","posttext · CEO Park Jun Jae · 48 Yunboseon-gil, Jongno-gu, Seoul · © 2026 posttext"],
+  addr:["서울 종로구 윤보선길 48<br>하우스바이하우스 안국 4층","ソウル市鍾路区尹潽善キル48<br>HOUSE BY HOUSE 安国 4階","首尔市钟路区尹潽善路48号<br>HOUSE BY HOUSE 安国 4层","48 Yunboseon-gil, Jongno-gu, Seoul<br>HOUSE BY HOUSE Anguk, 4F"]
 };
-const beans=[["posttext 블렌드","브라질 · 콜롬비아 / 다크초콜릿, 견과","라떼용"],["에티오피아 예가체프","워시드 / 자스민, 레몬, 홍차","필터"],["과테말라 안티구아","워시드 / 밀크초콜릿, 오렌지","필터 · 드립백"]];
-document.getElementById("menuP").innerHTML=Object.entries(menu).map(([k,v])=>panel(k,v)).join("")
- +panel("Beans",beans,pics(beans.map(b=>[b[0],b[2]])));
 
-document.getElementById("brandP").innerHTML=
-  panel("Concept",[["쓰고, 붙이다","post + text",null],["일상의 메모 같은 카페","everyday cafe",null],["체인으로 넓혀 갈 브랜드","for every neighborhood",null]],pics([["브랜드 이미지","brand visual"],["공간","space"],["패키지","package"]]))
- +panel("Logo",[["posttext 워드마크","소문자 표기",null],["기본 색","black on white",null]],`<div><div class="ph"><figure><i style="background:#fff;color:#111;padding:18%"><svg viewBox="0 0 838 217" style="width:100%"><use href="#lg"/></svg></i><figcaption>워드마크<small>wordmark</small></figcaption></figure></div></div>`);
+/* name(4 langs), english sub, right value */
+const nm=(a,r)=>({n:a,r});
+const row=it=>{const n=t(it.n),sub=L==="en"?"":(it.s?t(it.s):it.n[3]);return `<div><span><b>${n}</b>${sub?`<small>${sub}</small>`:""}</span>${it.r==null?"":`<span>${typeof it.r==="number"?won(it.r):t(it.r)}</span>`}</div>`};
+const pics=(items,count=true)=>`<div><div class="ph">${items.map(it=>`<figure><i>${t(C.ph)}</i><figcaption>${t(it.n)}${L!=="en"&&it.n[3]?`<small>${it.n[3]}</small>`:""}</figcaption></figure>`).join("")}</div>${count?`<p class="cnt">1 / 1</p>`:""}</div>`;
+const panel=(h,rows,right)=>`<article class="pn"><div><h2>${h}</h2><div class="ls">${rows.map(row).join("")}</div></div>${right??pics(rows)}</article>`;
+const page=(title,intro,body)=>`<div class="ttl"><h1>${title}</h1></div><div class="lay"><div class="intro">${intro}</div><div class="panels">${body}</div></div>`;
 
-document.getElementById("locP").innerHTML=
-  panel("Anguk",[["4F","posttext",null],["3F","aetoa",null],["2F","MILLO WOMEN",null],["1F","milloarchive",null]],pics([["외관","exterior"],["4층 카페","4F posttext"],["좌석","seats"]]))
- +panel("Directions",[["지하철","3호선 안국역 인근",null],["주차","주차 공간 없음 (예시)",null]],pics([["찾아오는 길","map"]]));
-
-const goods=[["원두 200g","posttext blend",18000],["드립백 10입","drip bag",15000],["머그","posttext mug",22000],["텀블러","tumbler",32000]];
-document.getElementById("goodsP").innerHTML=panel("Coffee",goods.slice(0,2))+panel("Objects",goods.slice(2));
-
-document.getElementById("musicP").innerHTML=
-  panel("Playlist",[["Morning Note","11:00–15:00","24곡"],["Afternoon Text","15:00–18:00","20곡"],["Evening Post","18:00–21:00","22곡"]],pics([["Morning Note","오전"],["Afternoon Text","오후"],["Evening Post","저녁"]]));
-
-document.getElementById("archP").innerHTML=
-  panel("2026",[["안국 스토어 오픈","2026.12.18",null],["posttext 브랜드 공개","2026.12",null]],pics([["오픈 행사","opening"],["브랜드 공개","brand launch"]]));
-
-const views=["brand","menu","location","goods","music","archives"];
-const show=()=>{
-  const h=location.hash.slice(1);const v=views.includes(h)?h:"home";
-  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
-  document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  window.scrollTo(0,0);
+const MENU={
+  "Coffee":[nm(["아메리카노","アメリカーノ","美式咖啡","Americano"],5000),nm(["카페 라떼","カフェラテ","拿铁","Cafe latte"],5500),nm(["포스트텍스트 라떼","ポストテキスト ラテ","posttext 拿铁","posttext latte"],6500),nm(["필터 커피","フィルターコーヒー","手冲咖啡","Filter coffee"],7000),nm(["아인슈페너","アインシュペナー","维也纳咖啡","Einspänner"],6500)],
+  "Non-coffee":[nm(["말차 라떼","抹茶ラテ","抹茶拿铁","Matcha latte"],6500),nm(["초콜릿 라떼","チョコレートラテ","巧克力拿铁","Chocolate latte"],6000),nm(["유자 에이드","ゆずエード","柚子气泡饮","Yuja ade"],6500),nm(["밀크티","ミルクティー","奶茶","Milk tea"],6000)],
+  "Tea":[nm(["얼그레이","アールグレイ","伯爵茶","Earl grey"],5500),nm(["캐모마일 (카페인 프리)","カモミール（カフェインフリー）","洋甘菊（无咖啡因）","Chamomile (caffeine-free)"],5500),nm(["보리차","麦茶","大麦茶","Roasted barley tea"],5000)],
+  "Beer & Wine":[nm(["하우스 와인 (글라스)","ハウスワイン（グラス）","招牌葡萄酒（杯）","House wine (glass)"],9000),nm(["생맥주","生ビール","扎啤","Draft beer"],8000),nm(["하이볼","ハイボール","嗨棒","Highball"],9000)],
+  "Dessert":[nm(["버터 바","バターバー","黄油条","Butter bar"],4500),nm(["바스크 치즈케이크","バスクチーズケーキ","巴斯克芝士蛋糕","Basque cheesecake"],7500),nm(["스콘","スコーン","司康","Scone"],4000)]
 };
-window.addEventListener("hashchange",show);
-show();
+const BEANS=[
+  {n:["posttext 블렌드","posttext ブレンド","posttext 拼配","posttext blend"],s:["브라질 · 콜롬비아 / 다크초콜릿, 견과","ブラジル・コロンビア / ダークチョコ、ナッツ","巴西·哥伦比亚 / 黑巧克力、坚果","Brazil · Colombia / dark chocolate, nuts"],r:["라떼용","ラテ向け","适合拿铁","For lattes"]},
+  {n:["에티오피아 예가체프","エチオピア イルガチェフェ","埃塞俄比亚 耶加雪菲","Ethiopia Yirgacheffe"],s:["워시드 / 자스민, 레몬, 홍차","ウォッシュト / ジャスミン、レモン、紅茶","水洗 / 茉莉、柠檬、红茶","Washed / jasmine, lemon, black tea"],r:["필터","フィルター","手冲","Filter"]},
+  {n:["과테말라 안티구아","グアテマラ アンティグア","危地马拉 安提瓜","Guatemala Antigua"],s:["워시드 / 밀크초콜릿, 오렌지","ウォッシュト / ミルクチョコ、オレンジ","水洗 / 牛奶巧克力、橙","Washed / milk chocolate, orange"],r:["필터 · 드립백","フィルター・ドリップバッグ","手冲·挂耳包","Filter · drip bag"]}
+];
+const beanRow=b=>`<div><span><b>${t(b.n)}</b><small style="display:block;margin:2px 0 0">${t(b.s)}</small></span><span>${t(b.r)}</span></div>`;
+
+const V={
+ brand:()=>page("Brand Information",
+  `<p>${t(["posttext는 '쓰고, 붙인다'는 뜻에서 출발한 카페입니다. 하루 사이에 짧은 메모를 붙이듯, 일상 어디서든 쉽게 찾고 편하게 머무를 수 있는 공간을 만듭니다.","posttextは「書いて、貼る」という意味から生まれたカフェです。一日の合間に短いメモを貼るように、日常のどこでも気軽に立ち寄り、心地よく過ごせる場所をつくります。","posttext 是一家源自“写下，贴上”之意的咖啡馆。就像在一天之中贴上一张小便签，我们希望打造一个在日常中随处可见、让人自在停留的空间。","posttext began with a simple idea: write it, then post it. Like a short note stuck between the moments of your day, we make a place that is easy to find and easy to stay in."])}</p>
+   <h3>PLACE</h3><p>${t(["안국 · 서울 종로구 윤보선길 48, 4층","安国 · ソウル市鍾路区尹潽善キル48 4階","安国 · 首尔市钟路区尹潽善路48号 4层","Anguk · 4F, 48 Yunboseon-gil, Jongno-gu, Seoul"])}</p>
+   <p class="ex">${t(["브랜드 소개 문장은 시안용 예시입니다.","ブランド紹介文は仮の例です。","品牌介绍文字为示例。","Brand copy is a placeholder."])}</p>`,
+  panel("Concept",[
+    {n:["쓰고, 붙이다","書いて、貼る","写下，贴上","Write it, post it"],s:"post + text"},
+    {n:["일상의 메모 같은 카페","日常のメモのようなカフェ","像日常便签一样的咖啡馆","A cafe like an everyday note"]},
+    {n:["동네마다 스며드는 브랜드","まちに溶け込むブランド","融入每个街区的品牌","A brand for every neighborhood"]}],
+    pics([{n:["브랜드 이미지","ブランドイメージ","品牌形象","Brand visual"]},{n:["공간","空間","空间","Space"]},{n:["패키지","パッケージ","包装","Package"]}]))
+  +panel("Logo",[
+    {n:["워드마크","ワードマーク","文字标志","Wordmark"],s:["소문자 표기","小文字表記","小写书写","Always lowercase"]},
+    {n:["기본 색","基本カラー","基本色","Primary color"],s:"black on white"}],
+    `<div><div class="ph"><figure><i style="background:#fff;color:#111;padding:18%"><svg viewBox="0 0 838 217" style="width:100%"><use href="#lg"/></svg></i><figcaption>Wordmark</figcaption></figure></div></div>`)),
+
+ menu:()=>page("Menu",
+  `<p>${t(["매일 내리는 필터 커피와 posttext 블렌드 원두로 만든 커피, 가벼운 디저트와 저녁의 와인·맥주까지 준비합니다.","毎日淹れるフィルターコーヒーと posttext ブレンドのコーヒー、軽いデザート、夜のワインやビールまでご用意しています。","我们提供每日现冲的手冲咖啡、以 posttext 拼配咖啡豆制作的咖啡、轻甜点，以及晚间的葡萄酒与啤酒。","Filter coffee brewed daily, coffee made with our posttext blend, light desserts, and wine and beer in the evening."])}</p>
+   <h3>OPENING HOURS</h3><p>${C.hours}</p>
+   <p>${t(["주류는 매장에서만 주문 가능합니다.<br>테이크아웃 가능합니다.","お酒は店内でのみご注文いただけます。<br>テイクアウトも可能です。","酒类仅限店内点单。<br>可外带。","Alcohol is served in-store only.<br>Takeout available."])}</p>
+   <a class="btn" href="${IG}" target="_blank" rel="noopener">${t(["인스타그램에서 사진 메뉴 보기","Instagramで写真メニューを見る","在 Instagram 查看图片菜单","See photo menu on Instagram"])}</a>
+   <p class="ex" style="margin-top:20px">${t(["메뉴·가격·영업시간은 시안용 예시입니다.","メニュー・価格・営業時間は仮の例です。","菜单、价格及营业时间为示例。","Menu, prices and hours are placeholders."])}</p>`,
+  Object.entries(MENU).map(([k,v])=>panel(k,v)).join("")
+  +`<article class="pn"><div><h2>Beans</h2><div class="ls">${BEANS.map(beanRow).join("")}</div></div>${pics(BEANS)}</article>`),
+
+ location:()=>page("Location",
+  `<h3>${t(["posttext 안국","posttext 安国","posttext 安国店","posttext Anguk"])}</h3><p>${t(C.addr)}</p>
+   <h3>OPENING HOURS</h3><p>${C.hours} ${t(["(예시)","（例）","（示例）","(placeholder)"])}</p>
+   <h3>CONTACT</h3><p>${MAIL}<br>Instagram @posttext.seoul</p>
+   <a class="btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%9C%A4%EB%B3%B4%EC%84%A0%EA%B8%B8%2048" target="_blank" rel="noopener">${t(["네이버 지도에서 보기","NAVERマップで見る","在 NAVER 地图查看","View on Naver Map"])}</a>
+   <a class="btn" href="https://www.google.com/maps/search/?api=1&query=48+Yunboseon-gil+Jongno-gu+Seoul" target="_blank" rel="noopener">Google Maps</a>`,
+  panel("Anguk",[
+    {n:["4F","4F","4F","4F"],s:"posttext",r:["카페","カフェ","咖啡馆","Cafe"]},
+    {n:["3F","3F","3F","3F"],s:"aetoa"},{n:["2F","2F","2F","2F"],s:"MILLO WOMEN"},{n:["1F","1F","1F","1F"],s:"milloarchive"}].map(x=>({...x,s:L==="en"?null:x.s,n:L==="en"?[0,0,0,x.n[3]+" "+x.s]:x.n})),
+    pics([{n:["외관","外観","外观","Exterior"]},{n:["4층 카페","4階 カフェ","4层 咖啡馆","4F cafe"]},{n:["좌석","座席","座位","Seating"]}]))
+  +panel("Directions",[
+    {n:["지하철","地下鉄","地铁","Subway"],s:["3호선 안국역 인근","3号線 安国駅の近く","3号线 安国站附近","Near Anguk Station, Line 3"]},
+    {n:["주차","駐車場","停车","Parking"],s:["주차 공간 없음 (예시)","駐車場なし（例）","无停车位（示例）","No parking (placeholder)"]}],
+    pics([{n:["찾아오는 길","アクセス","交通指南","How to get here"]}]))),
+
+ goods:()=>{const G=[nm(["원두 200g","コーヒー豆 200g","咖啡豆 200g","Coffee beans 200g"],18000),nm(["드립백 10입","ドリップバッグ 10個入","挂耳包 10入","Drip bags, 10 pack"],15000),nm(["머그","マグカップ","马克杯","Mug"],22000),nm(["텀블러","タンブラー","随行杯","Tumbler"],32000)];
+  return page("Goods",
+  `<p>${t(["매장에서 쓰는 원두와 드립백, 일상에서 함께 쓰는 머그와 텀블러를 소개합니다.","店で使っているコーヒー豆やドリップバッグ、日常に寄り添うマグやタンブラーをご紹介します。","介绍店内使用的咖啡豆与挂耳包，以及日常使用的马克杯与随行杯。","Beans and drip bags we use in the shop, plus mugs and tumblers for every day."])}</p>
+   <p>${t(["현재 모든 굿즈는 매장에서만 판매합니다.","現在、すべてのグッズは店舗でのみ販売しています。","目前所有周边仅在门店销售。","All goods are currently sold in-store only."])}</p>
+   <p class="ex">${t(["상품명·가격은 시안용 예시입니다.","商品名・価格は仮の例です。","商品名称与价格为示例。","Names and prices are placeholders."])}</p>`,
+  panel("Coffee",G.slice(0,2))+panel("Objects",G.slice(2)))},
+
+ music:()=>page("Music",
+  `<p>${t(["posttext 매장에 흐르는 음악을 시간대별 플레이리스트로 나눴습니다. 매장에서 들은 곡을 집에서도 이어 들어 보세요.","posttext の店内に流れる音楽を、時間帯ごとのプレイリストにまとめました。お店で聴いた曲を、ご自宅でも続けてお楽しみください。","我们将 posttext 店内播放的音乐按时段整理成歌单。在店里听到的歌，回家也能继续听。","The music playing at posttext, sorted into playlists by time of day. Keep listening at home to what you heard in the shop."])}</p>
+   <a class="btn" href="https://open.spotify.com/" target="_blank" rel="noopener">${t(["Spotify에서 듣기","Spotifyで聴く","在 Spotify 收听","Listen on Spotify"])}</a>
+   <p class="ex" style="margin-top:20px">${t(["플레이리스트 이름과 곡은 시안용 예시입니다.","プレイリスト名と曲は仮の例です。","歌单名称与曲目为示例。","Playlist names and tracks are placeholders."])}</p>`,
+  panel("Playlist",[
+    {n:["Morning Note","Morning Note","Morning Note","Morning Note"],s:"11:00–15:00",r:["24곡","24曲","24首","24 tracks"]},
+    {n:["Afternoon Text","Afternoon Text","Afternoon Text","Afternoon Text"],s:"15:00–18:00",r:["20곡","20曲","20首","20 tracks"]},
+    {n:["Evening Post","Evening Post","Evening Post","Evening Post"],s:"18:00–21:00",r:["22곡","22曲","22首","22 tracks"]}],
+    pics([{n:["오전","午前","上午","Morning"]},{n:["오후","午後","下午","Afternoon"]},{n:["저녁","夜","晚上","Evening"]}]))),
+
+ archives:()=>page("Archives",
+  `<p>${t(["posttext에서 있었던 일들을 기록합니다. 오픈, 시즌 메뉴, 협업과 작은 행사까지 차곡차곡 붙여 둡니다.","posttext での出来事を記録しています。オープン、季節のメニュー、コラボや小さなイベントまで、一つずつ貼っていきます。","记录 posttext 发生的点点滴滴。从开业、季节菜单，到合作与小型活动，一一贴上留存。","A record of what happens at posttext: openings, seasonal menus, collaborations and small events, posted one by one."])}</p>
+   <p class="ex">${t(["기록 내용은 시안용 예시입니다.","記録内容は仮の例です。","记录内容为示例。","Entries are placeholders."])}</p>`,
+  panel("2026",[
+    {n:["안국 스토어 오픈","安国ストア オープン","安国店开业","Anguk store opening"],r:"2026.12.18"},
+    {n:["posttext 브랜드 공개","posttext ブランド公開","posttext 品牌发布","posttext brand launch"],r:"2026.12"}],
+    pics([{n:["오픈 행사","オープニングイベント","开业活动","Opening event"]},{n:["브랜드 공개","ブランド公開","品牌发布","Brand launch"]}]))),
+
+ recruit:()=>{
+  const J={
+   title:["[포스트텍스트 안국점] 패션 기업 운영 카페 고정 파트타이머 채용","[posttext 安国店] ファッション企業が運営するカフェ 固定パートタイマー募集","[posttext 安国店] 时尚企业旗下咖啡馆 固定兼职招聘","[posttext Anguk] Regular part-time staff at a cafe run by a fashion company"],
+   tag:["상시 모집","随時募集","常年招聘","Open until filled"],
+   key:[
+    [["급여","給与","薪资","Pay"],["시급 10,320원 (협의 가능, 수습 기간 있음)","時給 10,320ウォン（応相談、試用期間あり）","时薪 10,320 韩元（可协商，有试用期）","₩10,320 per hour (negotiable, probation period)"]],
+    [["근무요일","勤務曜日","工作日","Days"],["금·토·일","金・土・日","周五·周六·周日","Fri · Sat · Sun"]],
+    [["근무시간","勤務時間","工作时间","Hours"],["11:00~15:00 / 15:00~19:00","11:00~15:00 / 15:00~19:00","11:00~15:00 / 15:00~19:00","11:00–15:00 / 15:00–19:00"]],
+    [["근무기간","勤務期間","工作期限","Term"],["1년 이상 (협의 가능)","1年以上（応相談）","1年以上（可协商）","1 year or more (negotiable)"]],
+    [["고용형태","雇用形態","雇佣形式","Type"],["파트타이머","パートタイマー","兼职","Part-time"]],
+    [["근무지역","勤務地","工作地点","Location"],["서울 종로구 안국동","ソウル市鍾路区安国洞","首尔市钟路区安国洞","Anguk-dong, Jongno-gu, Seoul"]]
+   ],
+   sec:[
+    [["주요 업무","主な業務","主要职责","Responsibilities"],[
+      ["커피, 음료, 베이커리 제조","コーヒー、ドリンク、ベーカリーの製造","制作咖啡、饮品及烘焙","Making coffee, drinks and bakery items"],
+      ["매장 운영 관리 지원 및 고객 서비스 관리","店舗運営のサポートおよび接客","协助门店运营管理及客户服务","Supporting store operations and customer service"],
+      ["위생 관리 및 내부 정규 청소","衛生管理および定期清掃","卫生管理及日常清洁","Hygiene management and regular cleaning"],
+      ["카페 브랜딩을 위한 콘텐츠 제작 지원 및 참여","カフェのブランディングのためのコンテンツ制作サポート・参加","参与并协助咖啡馆品牌内容制作","Supporting and taking part in content for cafe branding"]]],
+    [["자격 요건","応募資格","任职要求","Requirements"],[
+      ["학력: 무관 (재학생, 휴학생 지원 가능)","学歴：不問（在学生・休学生も応募可）","学历：不限（在校生、休学生均可）","Education: any (current and on-leave students welcome)"],
+      ["경력: 개인 브랜드 카페 또는 프랜차이즈 카페에서 근무 경험이 있으신 분","経験：個人ブランドカフェまたはフランチャイズカフェでの勤務経験がある方","经验：有独立品牌咖啡馆或连锁咖啡馆工作经验者","Experience: worked at an independent or franchise cafe"],
+      ["커피, 음료, 베이커리에 대한 폭넓은 지식을 갖추신 분","コーヒー、ドリンク、ベーカリーについて幅広い知識をお持ちの方","对咖啡、饮品、烘焙有广泛了解者","Broad knowledge of coffee, drinks and bakery"]]],
+    [["우대 사항","歓迎条件","优先条件","Preferred"],[
+      ["영어·일본어 가능자","英語・日本語ができる方","会英语、日语者","English or Japanese speakers"],
+      ["바리스타 자격증 소지자","バリスタ資格をお持ちの方","持有咖啡师证书者","Barista certificate holders"],
+      ["유사 업무 경험자","類似業務の経験者","有类似工作经验者","Similar work experience"],
+      ["인근 거주자, 대학 휴학생","近隣にお住まいの方、大学休学中の方","附近居民、大学休学生","Living nearby, or on leave from university"]]],
+    [["근무 조건","勤務条件","工作条件","Conditions"],[
+      ["근무 요일: 금/토/일 (3일 중 가능한 일정 최대 협의)","勤務曜日：金・土・日（3日のうち可能な日程を最大限相談）","工作日：周五/周六/周日（3天中可协商安排）","Days: Fri/Sat/Sun (schedule agreed within these 3 days)"],
+      ["근무 시간: 11시~15시 / 15시~19시 (오픈, 마감 스케줄 확인 후 조정)","勤務時間：11時~15時 / 15時~19時（オープン・クローズのシフト確認後に調整）","工作时间：11点~15点 / 15点~19点（确认开店、闭店排班后调整）","Hours: 11:00–15:00 / 15:00–19:00 (adjusted to opening and closing shifts)"],
+      ["근무 장소: 서울특별시 종로구 윤보선길 48, 4층","勤務地：ソウル特別市鍾路区尹潽善キル48 4階","工作地点：首尔特别市钟路区尹潽善路48号 4层","Place: 4F, 48 Yunboseon-gil, Jongno-gu, Seoul"],
+      ["급여 형태: 월 급여 (시급의 경우 경력에 따라 차이가 있을 수 있습니다.)","給与形態：月給（時給は経験により異なる場合があります）","薪资形式：月薪（时薪可能因经验而异）","Paid monthly (hourly rate may vary with experience)"]]],
+    [["복리후생","福利厚生","福利待遇","Benefits"],[
+      ["커피 제공 및 포스트텍스트 유니폼 제공","コーヒーおよび posttext ユニフォーム支給","提供咖啡及 posttext 制服","Coffee and a posttext uniform"],
+      ["당사 운영 의류 브랜드 임직원 할인 제공","当社運営のアパレルブランド社員割引","公司旗下服装品牌员工折扣","Staff discount on our fashion brands"],
+      ["근무 중 커피, 음료 및 간식 제공","勤務中のコーヒー、ドリンク、軽食の提供","工作期间提供咖啡、饮品及零食","Coffee, drinks and snacks during shifts"]]],
+    [["제출 서류 및 전형 절차","提出書類・選考の流れ","提交材料及招聘流程","Documents and process"],[
+      ["이력서 제출 및 개인 인스타그램 계정 첨부 필수","履歴書の提出および個人 Instagram アカウントの添付必須","必须提交简历并附个人 Instagram 账号","Résumé and personal Instagram account required"],
+      ["포트폴리오를 구비하신 경우 함께 제출해 주셔도 됩니다.","ポートフォリオをお持ちの場合は併せてご提出ください。","如有作品集，可一并提交。","You may include a portfolio if you have one."],
+      ["바리스타, 제과·제빵 등 관련 자격증을 보유하신 경우 함께 제출해 주세요.","バリスタ、製菓・製パンなどの関連資格をお持ちの場合は併せてご提出ください。","如持有咖啡师、烘焙等相关证书，请一并提交。","Please include any barista or baking certificates."],
+      ["서류 전형 → 리딩 책임자 면접 → 최종 합격","書類選考 → リーダー面接 → 最終合格","简历筛选 → 负责人面试 → 最终录用","Document review → interview with the lead → final offer"],
+      ["포스트텍스트 채용 파트의 경우 오프라인 총괄 헤드 매니저와 함께 면접을 진행합니다.","posttext の採用では、オフライン統括ヘッドマネージャーが面接に同席します。","posttext 招聘面试由线下总负责人经理共同参与。","Interviews for posttext are held with our head manager of offline stores."]]]
+   ]};
+  const mailHref="mailto:recruit@milloarchive.com?subject="+encodeURIComponent("[지원] [포스트텍스트 안국점] 패션 기업 운영 카페 고정 파트타이머 채용");
+  return page("Recruit",
+  `<p>${t(["posttext는 하우스바이하우스가 운영하는 카페 브랜드입니다. 현재 채용 중인 posttext 포지션만 모아 보여드립니다.","posttext は HOUSE BY HOUSE が運営するカフェブランドです。現在募集中の posttext のポジションのみをご紹介します。","posttext 是 HOUSE BY HOUSE 旗下的咖啡品牌。此处仅展示 posttext 目前正在招聘的职位。","posttext is a cafe brand run by HOUSE BY HOUSE. This page lists only our open posttext positions."])}</p>
+   <h3>${t(["지원 방법","応募方法","申请方式","How to apply"])}</h3>
+   <p>${t(["알바몬 온라인 지원 또는 메일 지원 (recruit@milloarchive.com)<br>메일 제목에 지원 포지션과 이름을 적어 주세요.","アルバモンでのオンライン応募、またはメール（recruit@milloarchive.com）<br>件名に応募ポジションとお名前をご記入ください。","通过 Albamon 在线申请或发送邮件（recruit@milloarchive.com）<br>请在邮件标题中注明申请职位与姓名。","Apply on Albamon or by email (recruit@milloarchive.com).<br>Please put the position and your name in the subject line."])}</p>
+   <a class="btn" href="https://recruit.milloarchive.com/" target="_blank" rel="noopener">${t(["하우스바이하우스 전체 채용 보기","HOUSE BY HOUSE 採用情報をすべて見る","查看 HOUSE BY HOUSE 全部招聘","All HOUSE BY HOUSE openings"])}</a>`,
+  `<article class="job"><h2>${t(J.title)}</h2><span class="tag">${t(J.tag)}</span>
+    <div class="jg"><div><div class="ls">${J.key.map(([k,v])=>`<div><span><b>${t(k)}</b></span><span style="white-space:normal;text-align:right">${t(v)}</span></div>`).join("")}</div>
+      <p style="margin:18px 0 0"><a class="btn dk" href="https://www.albamon.com/jobs/detail/120782197" target="_blank" rel="noopener">${t(["알바몬에서 지원하기","アルバモンで応募する","在 Albamon 申请","Apply on Albamon"])}</a><a class="btn" href="${mailHref}">${t(["메일로 지원하기","メールで応募する","通过邮件申请","Apply by email"])}</a></p>
+      <p class="ex">${t(["2026.12.14 등록 · 상시 모집","2026.12.14 掲載・随時募集","2026.12.14 发布 · 常年招聘","Posted 2026.12.14 · open until filled"])}</p></div>
+    <div class="jd">${J.sec.map(([h,li],i)=>`<div class="${i>=3?"full":""}"><h4>${t(h)}</h4><ul>${li.map(x=>`<li>${t(x)}</li>`).join("")}</ul></div>`).join("")}</div></div></article>`)}
+};
+
+const views=["brand","menu","location","goods","music","archives","recruit"];
+let cur="home";
+const show=(scroll=true)=>{
+  const h=location.hash.slice(1);cur=views.includes(h)?h:"home";
+  if(cur!=="home")document.getElementById("v-"+cur).innerHTML=V[cur]();
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+cur));
+  document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(scroll)window.scrollTo(0,0);
+};
+const setLang=l=>{
+  L=LS.includes(l)?l:"ko";document.documentElement.lang=L;
+  document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+  document.getElementById("biz").textContent=t(C.biz);
+  try{localStorage.setItem("pt-lang",L)}catch(e){}
+  show(false);
+};
+document.getElementById("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.l)});
+document.getElementById("ctb").addEventListener("click",()=>{document.getElementById("ct").innerHTML=`<a href="mailto:${MAIL}">${MAIL}</a>`});
+window.addEventListener("hashchange",()=>show());
+const q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();
+const map={kr:"ko",ko:"ko",jp:"ja",ja:"ja",cn:"zh",zh:"zh",en:"en"};
+let saved=null;try{saved=localStorage.getItem("pt-lang")}catch(e){}
+setLang(map[q]||saved||"ko");
 }
 </script>
 </body>
