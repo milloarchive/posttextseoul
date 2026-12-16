@@ -97,6 +97,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .ph i{display:grid;place-items:center;aspect-ratio:1;background:var(--ph);color:#a3a3a3;font-style:normal;font-size:11px;margin-bottom:8px;text-align:center;padding:6px}
 .ph figcaption small{display:block;color:var(--sub)}
 .cnt{font-size:12px;margin:14px 0 0}
+.opt{margin-top:14px;font-size:12px}.opt div{display:flex;justify-content:space-between;padding:2px 0}
 .job{background:var(--panel);padding:20px 18px}
 .job h2{margin:0 0 6px;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
 .job .tag{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--ink);padding:1px 8px;margin-bottom:16px}
@@ -137,7 +138,7 @@ footer{border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-conte
 <script>
 {
 const IG="https://www.instagram.com/posttext.seoul/";
-const MAIL="contact@posttextseoul.com";
+const MAIL="head@posttextseoul.com";
 const LS=["ko","ja","zh","en"];
 let L="ko";
 const t=x=>Array.isArray(x)?x[LS.indexOf(L)]:x;
@@ -157,20 +158,38 @@ const pics=(items,count=true)=>`<div><div class="ph">${items.map(it=>`<figure><i
 const panel=(h,rows,right)=>`<article class="pn"><div><h2>${h}</h2><div class="ls">${rows.map(row).join("")}</div></div>${right??pics(rows)}</article>`;
 const page=(title,intro,body)=>`<div class="ttl"><h1>${title}</h1></div><div class="lay"><div class="intro">${intro}</div><div class="panels">${body}</div></div>`;
 
-const MENU={
-  "Coffee":[nm(["아메리카노","アメリカーノ","美式咖啡","Americano"],5000),nm(["카페 라떼","カフェラテ","拿铁","Cafe latte"],5500),nm(["포스트텍스트 라떼","ポストテキスト ラテ","posttext 拿铁","posttext latte"],6500),nm(["필터 커피","フィルターコーヒー","手冲咖啡","Filter coffee"],7000),nm(["아인슈페너","アインシュペナー","维也纳咖啡","Einspänner"],6500)],
-  "Non-coffee":[nm(["말차 라떼","抹茶ラテ","抹茶拿铁","Matcha latte"],6500),nm(["초콜릿 라떼","チョコレートラテ","巧克力拿铁","Chocolate latte"],6000),nm(["유자 에이드","ゆずエード","柚子气泡饮","Yuja ade"],6500),nm(["밀크티","ミルクティー","奶茶","Milk tea"],6000)],
-  "Tea":[nm(["얼그레이","アールグレイ","伯爵茶","Earl grey"],5500),nm(["캐모마일 (카페인 프리)","カモミール（カフェインフリー）","洋甘菊（无咖啡因）","Chamomile (caffeine-free)"],5500),nm(["보리차","麦茶","大麦茶","Roasted barley tea"],5000)],
-  "Beer & Wine":[nm(["하우스 와인 (글라스)","ハウスワイン（グラス）","招牌葡萄酒（杯）","House wine (glass)"],9000),nm(["생맥주","生ビール","扎啤","Draft beer"],8000),nm(["하이볼","ハイボール","嗨棒","Highball"],9000)],
-  "Dessert":[nm(["버터 바","バターバー","黄油条","Butter bar"],4500),nm(["바스크 치즈케이크","バスクチーズケーキ","巴斯克芝士蛋糕","Basque cheesecake"],7500),nm(["스콘","スコーン","司康","Scone"],4000)]
-};
-const BEANS=[
-  {n:["posttext 블렌드","posttext ブレンド","posttext 拼配","posttext blend"],s:["브라질 · 콜롬비아 / 다크초콜릿, 견과","ブラジル・コロンビア / ダークチョコ、ナッツ","巴西·哥伦比亚 / 黑巧克力、坚果","Brazil · Colombia / dark chocolate, nuts"],r:["라떼용","ラテ向け","适合拿铁","For lattes"]},
-  {n:["에티오피아 예가체프","エチオピア イルガチェフェ","埃塞俄比亚 耶加雪菲","Ethiopia Yirgacheffe"],s:["워시드 / 자스민, 레몬, 홍차","ウォッシュト / ジャスミン、レモン、紅茶","水洗 / 茉莉、柠檬、红茶","Washed / jasmine, lemon, black tea"],r:["필터","フィルター","手冲","Filter"]},
-  {n:["과테말라 안티구아","グアテマラ アンティグア","危地马拉 安提瓜","Guatemala Antigua"],s:["워시드 / 밀크초콜릿, 오렌지","ウォッシュト / ミルクチョコ、オレンジ","水洗 / 牛奶巧克力、橙","Washed / milk chocolate, orange"],r:["필터 · 드립백","フィルター・ドリップバッグ","手冲·挂耳包","Filter · drip bag"]}
+const M=(ko,ja,zh,en,p,star)=>({n:[ko,ja,zh,en],p,star});
+const MENU=[
+ {h:"Coffee",items:[
+  M("에스프레소","エスプレッソ","意式浓缩","espresso",4.5),
+  M("아메리카노","アメリカーノ","美式咖啡","americano",4.5),
+  M("플랫 화이트","フラットホワイト","澳白","flat white",4.8),
+  M("카페 라떼","カフェラテ","拿铁","cafe latte",4.8),
+  M("카푸치노","カプチーノ","卡布奇诺","cappuccino",4.8),
+  M("바닐라 라떼","バニララテ","香草拿铁","vanilla latte",5.3),
+  M("포스트 라떼","ポストラテ","post 拿铁","post latte",6.5,1),
+  {n:["필터 커피 (로테이팅 셀렉션)","フィルターコーヒー（ローテーションセレクション）","手冲咖啡（轮换精选）","filter coffee (rotating selection)"],sub:[
+    M("타입 A","タイプA","类型 A","type a",6.5),M("타입 B","タイプB","类型 B","type b",6.5),M("타입 C","タイプC","类型 C","type c",7.5)]}],
+  opt:[[["에스프레소 블렌드 변경","エスプレッソブレンドに変更","更换意式拼配","espresso blend"],0.5],[["오트 밀크 변경","オーツミルクに変更","换成燕麦奶","oat milk"],0.5]]},
+ {h:"Non-coffee",items:[
+  M("말차 라떼","抹茶ラテ","抹茶拿铁","matcha latte",6.0),
+  M("초콜릿 라떼","チョコレートラテ","巧克力拿铁","chocolate latte",6.0),
+  M("오미자 에이드","五味子エード","五味子气泡饮","omija ade",6.5),
+  M("텍스트 크림","テキストクリーム","text 奶霜","text cream",6.5,1)]},
+ {h:"Tea",items:[
+  M("메도우","メドウ","Meadow","meadow",6.0),
+  M("페즈","フェズ","Fez","fez",6.0)]}
 ];
-const beanRow=b=>`<div><span><b>${t(b.n)}</b><small style="display:block;margin:2px 0 0">${t(b.s)}</small></span><span>${t(b.r)}</span></div>`;
-
+const pr=p=>p.toFixed(1);
+const mName=it=>`${it.star?"★":""}${t(it.n)}`;
+const mSub=it=>L==="en"?"":`<small>${it.n[3]}</small>`;
+const mRow=(it,ind)=>`<div${ind?' style="padding-left:18px"':''}><span><b>${mName(it)}</b>${mSub(it)}</span><span>${it.p!=null?pr(it.p):""}</span></div>`;
+const menuPanel=c=>{
+  const rows=c.items.map(it=>mRow(it)+(it.sub?it.sub.map(s=>mRow(s,1)).join(""):"")).join("");
+  const opt=c.opt?`<div class="opt">${c.opt.map(([n,p])=>`<div><span>*${t(n)}</span><span>+${pr(p)}</span></div>`).join("")}</div>`:"";
+  const ph=c.items.map(it=>({n:it.n.map((x,i)=>(it.star&&i<4?"★":"")+x)}));
+  return `<article class="pn"><div><h2>${c.h}</h2><div class="ls">${rows}</div>${opt}</div>${pics(ph)}</article>`;
+};
 const V={
  brand:()=>page("Brand Information",
   `<p>${t(["posttext는 '쓰고, 붙인다'는 뜻에서 출발한 카페입니다. 하루 사이에 짧은 메모를 붙이듯, 일상 어디서든 쉽게 찾고 편하게 머무를 수 있는 공간을 만듭니다.","posttextは「書いて、貼る」という意味から生まれたカフェです。一日の合間に短いメモを貼るように、日常のどこでも気軽に立ち寄り、心地よく過ごせる場所をつくります。","posttext 是一家源自“写下，贴上”之意的咖啡馆。就像在一天之中贴上一张小便签，我们希望打造一个在日常中随处可见、让人自在停留的空间。","posttext began with a simple idea: write it, then post it. Like a short note stuck between the moments of your day, we make a place that is easy to find and easy to stay in."])}</p>
@@ -187,13 +206,12 @@ const V={
     `<div><div class="ph"><figure><i style="background:#fff;color:#111;padding:18%"><svg viewBox="0 0 838 217" style="width:100%"><use href="#lg"/></svg></i><figcaption>Wordmark</figcaption></figure></div></div>`)),
 
  menu:()=>page("Menu",
-  `<p>${t(["매일 내리는 필터 커피와 posttext 블렌드 원두로 만든 커피, 가벼운 디저트와 저녁의 와인·맥주까지 준비합니다.","毎日淹れるフィルターコーヒーと posttext ブレンドのコーヒー、軽いデザート、夜のワインやビールまでご用意しています。","我们提供每日现冲的手冲咖啡、以 posttext 拼配咖啡豆制作的咖啡、轻甜点，以及晚间的葡萄酒与啤酒。","Filter coffee brewed daily, coffee made with our posttext blend, light desserts, and wine and beer in the evening."])}</p>
+  `<p>${t(["매일 내리는 필터 커피와 posttext 블렌드로 만든 커피, 계절에 맞춘 음료와 차를 준비합니다.","毎日淹れるフィルターコーヒーと posttext ブレンドのコーヒー、季節のドリンクとお茶をご用意しています。","我们提供每日现冲的手冲咖啡、以 posttext 拼配制作的咖啡，以及应季饮品与茶。","Filter coffee brewed daily, coffee made with our posttext blend, seasonal drinks and tea."])}</p>
    <h3>OPENING HOURS</h3><p>${C.hours}</p>
-   <p>${t(["주류는 매장에서만 주문 가능합니다.<br>테이크아웃 가능합니다.","お酒は店内でのみご注文いただけます。<br>テイクアウトも可能です。","酒类仅限店内点单。<br>可外带。","Alcohol is served in-store only.<br>Takeout available."])}</p>
+   <h3>PRICE</h3><p>${t(["가격 단위는 1,000원입니다. (4.5 = 4,500원)<br>★ 표시는 posttext 시그니처 메뉴입니다.<br>* 표시 옵션은 추가 금액이 붙습니다.","価格の単位は1,000ウォンです。（4.5 = 4,500ウォン）<br>★は posttext のシグネチャーメニューです。<br>* のオプションは追加料金がかかります。","价格单位为 1,000 韩元。（4.5 = 4,500 韩元）<br>★ 为 posttext 招牌饮品。<br>* 选项需另加费用。","Prices are in thousand won (4.5 = ₩4,500).<br>★ marks posttext signatures.<br>* options are charged extra."])}</p>
    <a class="btn" href="${IG}" target="_blank" rel="noopener">${t(["인스타그램에서 사진 메뉴 보기","Instagramで写真メニューを見る","在 Instagram 查看图片菜单","See photo menu on Instagram"])}</a>
-   <p class="ex" style="margin-top:20px">${t(["메뉴·가격·영업시간은 시안용 예시입니다.","メニュー・価格・営業時間は仮の例です。","菜单、价格及营业时间为示例。","Menu, prices and hours are placeholders."])}</p>`,
-  Object.entries(MENU).map(([k,v])=>panel(k,v)).join("")
-  +`<article class="pn"><div><h2>Beans</h2><div class="ls">${BEANS.map(beanRow).join("")}</div></div>${pics(BEANS)}</article>`),
+   <p class="ex" style="margin-top:20px">${t(["영업시간은 시안용 예시입니다.","営業時間は仮の例です。","营业时间为示例。","Opening hours are a placeholder."])}</p>`,
+  MENU.map(menuPanel).join("")),
 
  location:()=>page("Location",
   `<h3>${t(["posttext 안국","posttext 安国","posttext 安国店","posttext Anguk"])}</h3><p>${t(C.addr)}</p>
@@ -295,7 +313,7 @@ const views=["brand","menu","location","goods","music","archives","recruit"];
 let cur="home";
 const show=(scroll=true)=>{
   const h=location.hash.slice(1);cur=views.includes(h)?h:"home";
-  if(cur!=="home")document.getElementById("v-"+cur).innerHTML=V[cur]();
+  if(cur!=="home"){const keep=L;if(cur==="recruit")L="ko";document.getElementById("v-"+cur).innerHTML=V[cur]();L=keep;}
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+cur));
   document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(scroll)window.scrollTo(0,0);
