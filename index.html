@@ -108,7 +108,10 @@ main{display:flex;flex-direction:column}
 .trk i{display:grid;place-content:center;gap:6px;height:min(58vh,40vw);min-height:220px;background:var(--ph);color:#9a9a9a;font-style:normal;font-size:12px;text-align:center}
 .trk i b{font-weight:600;color:#777}
 .sl.big .trk i{height:min(68vh,48vw)}
-.ctl{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:12px}
+.ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;font-size:12px}
+.ph.sc{max-height:560px;overflow-y:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:#999 transparent}
+.ph.sc::-webkit-scrollbar{width:4px}.ph.sc::-webkit-scrollbar-thumb{background:#999}
+.intro .pl b{font-weight:800}
 .ctl button{width:44px;height:36px;border:1px solid #999;background:#fff;cursor:pointer;font-size:14px}
 .ctl button:hover{border-color:var(--ink)}
 
@@ -189,7 +192,7 @@ const C={
 /* name(4 langs), english sub, right value */
 const nm=(a,r)=>({n:a,r});
 const row=it=>{const n=t(it.n),sub=L==="en"?"":(it.s?t(it.s):it.n[3]);return `<div><span><b>${n}</b>${sub?`<small>${sub}</small>`:""}</span>${it.r==null?"":`<span>${typeof it.r==="number"?won(it.r):t(it.r)}</span>`}</div>`};
-const pics=(items,count=true)=>`<div><div class="ph">${items.map(it=>`<figure><i>${t(C.ph)}</i><figcaption>${t(it.n)}${L!=="en"&&it.n[3]?`<small>${it.n[3]}</small>`:""}</figcaption></figure>`).join("")}</div>${count?`<p class="cnt">1 / 1</p>`:""}</div>`;
+const pics=items=>`<div><div class="ph${items.length>=16?" sc":""}">${items.map(it=>`<figure><i>${t(C.ph)}</i><figcaption>${t(it.n)}${L!=="en"&&it.n[3]?`<small>${it.n[3]}</small>`:""}</figcaption></figure>`).join("")}</div></div>`;
 const panel=(h,rows,right)=>`<article class="pn"><div><h2>${h}</h2><div class="ls">${rows.map(row).join("")}</div></div>${right??pics(rows)}</article>`;
 const page=(title,intro,body)=>`<div class="ttl"><h1>${title}</h1></div><div class="lay"><div class="intro">${intro}</div><div class="panels">${body}</div></div>`;
 
@@ -228,9 +231,8 @@ const menuPanel=c=>{
 const slider=(h,n,cap,big)=>`<section class="sl${big?" big":""}">${h?`<h2>${h}</h2>`:""}<div class="sw"><div class="trk">${Array.from({length:n},(_,i)=>`<figure><i>${t(C.ph)}<b>${t(cap)} ${i+1}</b></i></figure>`).join("")}</div></div><div class="ctl"><button type="button" class="pv" aria-label="이전">←</button><span class="no">1 / ${n}</span><button type="button" class="nx" aria-label="다음">→</button></div></section>`;
 const V={
  brand:()=>page("Brand Information",
-  `<p>${t(["posttext는 '쓰고, 붙인다'는 뜻에서 출발한 카페입니다. 하루 사이에 짧은 메모를 붙이듯, 일상 어디서든 쉽게 찾고 편하게 머무를 수 있는 공간을 만듭니다.","posttextは「書いて、貼る」という意味から生まれたカフェです。一日の合間に短いメモを貼るように、日常のどこでも気軽に立ち寄り、心地よく過ごせる場所をつくります。","posttext 是一家源自“写下，贴上”之意的咖啡馆。就像在一天之中贴上一张小便签，我们希望打造一个在日常中随处可见、让人自在停留的空间。","posttext began with a simple idea: write it, then post it. Like a short note stuck between the moments of your day, we make a place that is easy to find and easy to stay in."])}</p>
-   <h3>PLACE</h3><p>${t(["안국 · 서울 종로구 윤보선길 48, 4층","安国 · ソウル市鍾路区尹潽善キル48 4階","安国 · 首尔市钟路区尹潽善路48号 4层","Anguk · 4F, 48 Yunboseon-gil, Jongno-gu, Seoul"])}</p>
-   <p class="ex">${t(["브랜드 소개 문장은 시안용 예시입니다.","ブランド紹介文は仮の例です。","品牌介绍文字为示例。","Brand copy is a placeholder."])}</p>`,
+  `<p>${t(["posttext는 '쓰고, 붙인다'는 뜻과 같이 포스트잇에 적힌 짧은 문장과 일상 속 작은 기록에서 영감을 얻어 출발한 카페입니다. 하루 사이에 짧은 메모를 붙이듯, 일상 어디서든 쉽게 찾고 편하게 머무를 수 있는 독보적인 공간을 만듭니다.","posttextは「書いて、貼る」という意味のとおり、付箋に書かれた短い一文や日常の小さな記録から着想を得て生まれたカフェです。一日の合間に短いメモを貼るように、日常のどこでも気軽に見つけ、心地よく過ごせる唯一無二の空間をつくります。","正如“写下，贴上”之意，posttext 是一家从便利贴上的短句与日常中的小小记录汲取灵感而诞生的咖啡馆。就像在一天之中贴上一张小便签，我们打造一个在日常中随处可寻、让人自在停留的独一无二的空间。","True to its name, “write it, then post it,” posttext is a cafe inspired by short lines on sticky notes and the small records of everyday life. Like a quick note stuck between the moments of your day, we create a one-of-a-kind place that is easy to find and easy to stay in."])}</p>
+   <h3>PLACE</h3><p class="pl">${t(["<b>안국</b> · 서울 종로구 윤보선길 48, 4층","<b>安国</b> · ソウル市鍾路区尹潽善キル48 4階","<b>安国</b> · 首尔市钟路区尹潽善路48号 4层","<b>Anguk</b> · 4F, 48 Yunboseon-gil, Jongno-gu, Seoul"])}</p>`,
   slider("",3,["브랜드 이미지","ブランドイメージ","品牌形象","Brand image"])),
 
  menu:()=>page("Menu",
@@ -252,20 +254,18 @@ const V={
   +`<section class="sl"><h2>Directions</h2><div class="ls" style="max-width:520px;margin-bottom:22px">${[
     {n:["지하철","地下鉄","地铁","Subway"],s:["3호선 안국역 인근","3号線 安国駅の近く","3号线 安国站附近","Near Anguk Station, Line 3"]},
     {n:["버스","バス","公交","Bus"],s:["노선 정보 입력 예정","路線情報は準備中","线路信息待更新","Route info coming soon"]},
-    {n:["주차","駐車場","停车","Parking"],s:["주차 공간 없음 (예시)","駐車場なし（例）","无停车位（示例）","No parking (placeholder)"]}].map(r=>`<div><span><b>${t(r.n)}</b></span><span style="font-weight:400;white-space:normal;text-align:right">${t(r.s)}</span></div>`).join("")}</div></section>`
+    {n:["주차","駐車場","停车","Parking"],s:["주차 공간 없음","駐車場なし","无停车位","No parking"]}].map(r=>`<div><span><b>${t(r.n)}</b></span><span style="font-weight:400;white-space:normal;text-align:right">${t(r.s)}</span></div>`).join("")}</div></section>`
   +slider("",3,["찾아오는 길","アクセス","交通指南","How to get here"],1)),
 
  goods:()=>{const G=[nm(["원두 200g","コーヒー豆 200g","咖啡豆 200g","Coffee beans 200g"],18000),nm(["드립백 10입","ドリップバッグ 10個入","挂耳包 10入","Drip bags, 10 pack"],15000),nm(["머그","マグカップ","马克杯","Mug"],22000),nm(["텀블러","タンブラー","随行杯","Tumbler"],32000)];
   return page("Goods",
   `<p>${t(["매장에서 쓰는 원두와 드립백, 일상에서 함께 쓰는 머그와 텀블러를 소개합니다.","店で使っているコーヒー豆やドリップバッグ、日常に寄り添うマグやタンブラーをご紹介します。","介绍店内使用的咖啡豆与挂耳包，以及日常使用的马克杯与随行杯。","Beans and drip bags we use in the shop, plus mugs and tumblers for every day."])}</p>
-   <p>${t(["현재 모든 굿즈는 매장에서만 판매합니다.","現在、すべてのグッズは店舗でのみ販売しています。","目前所有周边仅在门店销售。","All goods are currently sold in-store only."])}</p>
-   <p class="ex">${t(["상품명·가격은 시안용 예시입니다.","商品名・価格は仮の例です。","商品名称与价格为示例。","Names and prices are placeholders."])}</p>`,
+   <p>${t(["현재 모든 굿즈는 매장에서만 판매합니다.","現在、すべてのグッズは店舗でのみ販売しています。","目前所有周边仅在门店销售。","All goods are currently sold in-store only."])}</p>`,
   panel("Coffee",G.slice(0,2))+panel("Objects",G.slice(2)))},
 
  music:()=>page("Music",
   `<p>${t(["posttext 매장에 흐르는 음악을 시간대별 플레이리스트로 나눴습니다. 매장에서 들은 곡을 집에서도 이어 들어 보세요.","posttext の店内に流れる音楽を、時間帯ごとのプレイリストにまとめました。お店で聴いた曲を、ご自宅でも続けてお楽しみください。","我们将 posttext 店内播放的音乐按时段整理成歌单。在店里听到的歌，回家也能继续听。","The music playing at posttext, sorted into playlists by time of day. Keep listening at home to what you heard in the shop."])}</p>
-   <a class="btn" href="https://open.spotify.com/" target="_blank" rel="noopener">${t(["Spotify에서 듣기","Spotifyで聴く","在 Spotify 收听","Listen on Spotify"])}</a>
-   <p class="ex" style="margin-top:20px">${t(["플레이리스트 이름과 곡은 시안용 예시입니다.","プレイリスト名と曲は仮の例です。","歌单名称与曲目为示例。","Playlist names and tracks are placeholders."])}</p>`,
+   <a class="btn" href="https://open.spotify.com/" target="_blank" rel="noopener">${t(["Spotify에서 듣기","Spotifyで聴く","在 Spotify 收听","Listen on Spotify"])}</a>`,
   panel("Playlist",[
     {n:["Morning Note","Morning Note","Morning Note","Morning Note"],s:"11:00–15:00",r:["24곡","24曲","24首","24 tracks"]},
     {n:["Afternoon Text","Afternoon Text","Afternoon Text","Afternoon Text"],s:"15:00–18:00",r:["20곡","20曲","20首","20 tracks"]},
@@ -273,8 +273,7 @@ const V={
     pics([{n:["오전","午前","上午","Morning"]},{n:["오후","午後","下午","Afternoon"]},{n:["저녁","夜","晚上","Evening"]}]))),
 
  archives:()=>page("Archives",
-  `<p>${t(["posttext에서 있었던 일들을 기록합니다. 오픈, 시즌 메뉴, 협업과 작은 행사까지 차곡차곡 붙여 둡니다.","posttext での出来事を記録しています。オープン、季節のメニュー、コラボや小さなイベントまで、一つずつ貼っていきます。","记录 posttext 发生的点点滴滴。从开业、季节菜单，到合作与小型活动，一一贴上留存。","A record of what happens at posttext: openings, seasonal menus, collaborations and small events, posted one by one."])}</p>
-   <p class="ex">${t(["기록 내용은 시안용 예시입니다.","記録内容は仮の例です。","记录内容为示例。","Entries are placeholders."])}</p>`,
+  `<p>${t(["posttext에서 있었던 일들을 기록합니다. 오픈, 시즌 메뉴, 협업과 작은 행사까지 차곡차곡 붙여 둡니다.","posttext での出来事を記録しています。オープン、季節のメニュー、コラボや小さなイベントまで、一つずつ貼っていきます。","记录 posttext 发生的点点滴滴。从开业、季节菜单，到合作与小型活动，一一贴上留存。","A record of what happens at posttext: openings, seasonal menus, collaborations and small events, posted one by one."])}</p>`,
   panel("2026",[
     {n:["안국 스토어 오픈","安国ストア オープン","安国店开业","Anguk store opening"],r:"2026.12.18"},
     {n:["posttext 브랜드 공개","posttext ブランド公開","posttext 品牌发布","posttext brand launch"],r:"2026.12"}],
