@@ -92,7 +92,7 @@ main{display:flex;flex-direction:column}
 .gd{grid-template-columns:1fr;gap:20px}
 .gd .ls span{white-space:nowrap!important}.gd .ls small{margin-left:6px}
 .gd .ph{grid-template-columns:repeat(3,minmax(0,1fr))}
-.gd figure{container-type:inline-size}
+.gd figure{container-type:inline-size}.gd figure img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin-bottom:8px}
 .gd figcaption{white-space:nowrap;font-size:clamp(9px,6.4cqw,12px);line-height:1.5}.gd .ph figcaption small{font-size:.9em}
 html[lang=ja] .gd .ls small{display:block;margin:0}html[lang=ja] .gd figcaption{white-space:normal}
 @media(min-width:1500px){.gd{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:32px}}
@@ -217,7 +217,7 @@ const C={
 /* name(4 langs), english sub, right value */
 const nm=(a,r)=>({n:a,r});
 const row=it=>{const n=t(it.n),sub=L==="en"?"":(it.s?t(it.s):it.n[3]);return `<div><span><b>${n}</b>${sub?`<small>${sub}</small>`:""}</span>${it.r==null?"":`<span>${typeof it.r==="number"?won(it.r):t(it.r)}</span>`}</div>`};
-const pics=items=>`<div><div class="ph${items.length>=16?" sc":""}">${items.map(it=>`<figure><i>${t(C.ph)}</i><figcaption>${t(it.n)}${L!=="en"&&it.n[3]?`<small>${it.n[3]}</small>`:""}</figcaption></figure>`).join("")}</div></div>`;
+const pics=items=>`<div><div class="ph${items.length>=16?" sc":""}">${items.map(it=>`<figure>${it.img?`<img src="${it.img}" alt="${t(it.n)}" width="1000" height="1000" loading="lazy">`:`<i>${t(C.ph)}</i>`}<figcaption>${t(it.n)}${L!=="en"&&it.n[3]?`<small>${it.n[3]}</small>`:""}</figcaption></figure>`).join("")}</div></div>`;
 const panel=(h,rows,right)=>`<article class="pn"><div><h2>${h}</h2><div class="ls">${rows.map(row).join("")}</div></div>${right??pics(rows)}</article>`;
 const page=(title,intro,body)=>`<div class="ttl"><h1>${title}</h1></div><div class="lay"><div class="intro">${intro}</div><div class="panels">${body}</div></div>`;
 
@@ -303,11 +303,10 @@ const V={
   `<section class="sl"><h2>Anguk</h2><div class="player" id="player"><div class="pl-now"><div class="yt"><div></div></div><div class="np"><b></b><small></small></div><div class="bar"><i></i></div><div class="tm"><span class="t1">0:00</span><span class="t2">0:00</span></div><div class="ct"><button type="button" class="pr" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></svg></button><button type="button" class="pp" aria-label="Play"><svg class="a" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button type="button" class="nx" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button></div></div><ol class="pl-ls"></ol></div></section>`),
 
  archives:()=>page("Archives",
-  `<p>${t(["posttext에서 있었던 일들을 기록합니다. 오픈, 시즌 메뉴, 협업과 작은 행사까지 차곡차곡 붙여 둡니다.","posttext での出来事を記録しています。オープン、季節のメニュー、コラボや小さなイベントまで、一つずつ貼っていきます。","记录 posttext 发生的点点滴滴。从开业、季节菜单，到合作与小型活动，一一贴上留存。","A record of what happens at posttext: openings, seasonal menus, collaborations and small events, posted one by one."])}</p>`,
+  `<p>${t(["posttext에서 있었던 일들을 기록합니다. 오픈, 시즌 메뉴, 협업과 작은 행사까지 차곡차곡 붙여 둡니다.<br>함께 만들어가는 시간적 흐름을 소개하고 기억합니다.","posttext での出来事を記録しています。オープン、季節のメニュー、コラボや小さなイベントまで、一つずつ貼っていきます。<br>ともにつくり上げていく時間の流れを紹介し、記憶します。","记录 posttext 发生的点点滴滴。从开业、季节菜单，到合作与小型活动，一一贴上留存。<br>介绍并铭记我们共同创造的时光。","A record of what happens at posttext: openings, seasonal menus, collaborations and small events, posted one by one.<br>We share and remember the time we build together."])}</p>`,
   panel("2026",[
-    {n:["안국 스토어 오픈","安国ストア オープン","安国店开业","Anguk store opening"],r:"2026.12.18"},
-    {n:["posttext 브랜드 공개","posttext ブランド公開","posttext 品牌发布","posttext brand launch"],r:"2026.12"}],
-    pics([{n:["오픈 행사","オープニングイベント","开业活动","Opening event"]},{n:["브랜드 공개","ブランド公開","品牌发布","Brand launch"]}]))),
+    {n:["포스트텍스트 브랜드 준비","posttext ブランド準備","posttext 品牌筹备","BI setting"],r:"2026. 10. 15",img:"images/archives/brand-setting.webp"},
+    {n:["포스트텍스트 안국점 오픈","posttext 安国店 オープン","posttext 安国店开业","Anguk opening"],r:"2026. 12. 18",img:"images/archives/anguk-opening.webp"}]).replace('class="pn"','class="pn gd"')),
 
  recruit:()=>{
   const J={
