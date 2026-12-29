@@ -137,6 +137,7 @@ html[lang=ja] .gd .ls small{display:block;margin:0}html[lang=ja] .gd figcaption{
 .jd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;font-size:13px}
 .jd h4{margin:0 0 6px;font-size:13px;font-weight:800;border-bottom:1px solid #9a9a9a;padding-bottom:6px}
 .jd ul{margin:0;padding-left:16px}.jd li{margin:2px 0}
+.ap{margin:18px 0 0;display:grid;gap:8px}.ap .btn{margin:0;justify-content:center;min-height:44px}
 .jd .full{grid-column:1/-1}
 @media(max-width:900px){.lay{grid-template-columns:1fr}.intro{max-width:none}}
 @media(max-width:600px){
@@ -349,15 +350,15 @@ const V={
       ["서류 전형 → 리딩 책임자 면접 → 최종 합격","書類選考 → リーダー面接 → 最終合格","简历筛选 → 负责人面试 → 最终录用","Document review → interview with the lead → final offer"],
       ["포스트텍스트 채용 파트의 경우 오프라인 총괄 헤드 매니저와 함께 면접을 진행합니다.","posttext の採用では、オフライン統括ヘッドマネージャーが面接に同席します。","posttext 招聘面试由线下总负责人经理共同参与。","Interviews for posttext are held with our head manager of offline stores."]]]
    ]};
-  const mailHref="mailto:recruit@milloarchive.com?subject="+encodeURIComponent("[지원] [포스트텍스트 안국점] 패션 기업 운영 카페 고정 파트타이머 채용");
+  const mailHref="mailto:recruit@milloarchive.com?subject="+encodeURIComponent("[포스트텍스트 안국] 이름 지원");
   return page("Recruit",
   `<p>${t(["posttext는 하우스바이하우스가 운영하는 카페 브랜드입니다. 현재 채용 중인 posttext 포지션만 모아 보여드립니다.","posttext は HOUSE BY HOUSE が運営するカフェブランドです。現在募集中の posttext のポジションのみをご紹介します。","posttext 是 HOUSE BY HOUSE 旗下的咖啡品牌。此处仅展示 posttext 目前正在招聘的职位。","posttext is a cafe brand run by HOUSE BY HOUSE. This page lists only our open posttext positions."])}</p>
    <h3>${t(["지원 방법","応募方法","申请方式","How to apply"])}</h3>
-   <p>${t(["알바몬 온라인 지원 또는 메일 지원 (recruit@milloarchive.com)<br>메일 제목에 지원 포지션과 이름을 적어 주세요.","アルバモンでのオンライン応募、またはメール（recruit@milloarchive.com）<br>件名に応募ポジションとお名前をご記入ください。","通过 Albamon 在线申请或发送邮件（recruit@milloarchive.com）<br>请在邮件标题中注明申请职位与姓名。","Apply on Albamon or by email (recruit@milloarchive.com).<br>Please put the position and your name in the subject line."])}</p>
+   <p>${t(["알바몬, 알바천국 온라인 지원 또는 메일 지원 (recruit@milloarchive.com)<br>메일 제목에 지원 포지션과 이름을 적어 주세요.<br>EX) [포스트텍스트 안국] 박준재 지원","アルバモン・アルバ天国でのオンライン応募、またはメール（recruit@milloarchive.com）<br>件名に応募ポジションとお名前をご記入ください。","通过 Albamon、Alba Heaven 在线申请或发送邮件（recruit@milloarchive.com）<br>请在邮件标题中注明申请职位与姓名。","Apply on Albamon, Alba Heaven or by email (recruit@milloarchive.com).<br>Please put the position and your name in the subject line."])}</p>
    <a class="btn" href="https://recruit.milloarchive.com/" target="_blank" rel="noopener">${t(["하우스바이하우스 전체 채용 보기","HOUSE BY HOUSE 採用情報をすべて見る","查看 HOUSE BY HOUSE 全部招聘","All HOUSE BY HOUSE openings"])}</a>`,
   `<article class="job"><h2>${t(J.title)}</h2><span class="tag">${t(J.tag)}</span>
     <div class="jg"><div><div class="ls">${J.key.map(([k,v])=>`<div><span style="flex:none;white-space:nowrap"><b>${t(k)}</b></span><span style="flex:1;white-space:normal;text-align:right">${t(v)}</span></div>`).join("")}</div>
-      <p style="margin:18px 0 0"><a class="btn dk" href="https://www.albamon.com/jobs/detail/120782197" target="_blank" rel="noopener">${t(["알바몬에서 지원하기","アルバモンで応募する","在 Albamon 申请","Apply on Albamon"])}</a><a class="btn" href="${mailHref}">${t(["메일로 지원하기","メールで応募する","通过邮件申请","Apply by email"])}</a></p>
+      <p class="ap"><a class="btn dk" href="https://www.albamon.com/jobs/detail/120782197" target="_blank" rel="noopener">${t(["알바몬에서 지원하기","アルバモンで応募する","在 Albamon 申请","Apply on Albamon"])}</a><a class="btn dk" href="https://www.alba.co.kr/" target="_blank" rel="noopener">${t(["알바천국에서 지원하기","アルバ天国で応募する","在 Alba Heaven 申请","Apply on Alba Heaven"])}</a><a class="btn" href="${mailHref}">${t(["메일로 지원하기","メールで応募する","通过邮件申请","Apply by email"])}</a></p>
       <p class="ex">${t(["2026.12.14 등록 · 상시 모집","2026.12.14 掲載・随時募集","2026.12.14 发布 · 常年招聘","Posted 2026.12.14 · open until filled"])}</p></div>
     <div class="jd">${J.sec.map(([h,li],i)=>`<div class="${i>=3?"full":""}"><h4>${t(h)}</h4><ul>${li.map(x=>`<li>${t(x)}</li>`).join("")}</ul></div>`).join("")}</div></div></article>`)}
 };
