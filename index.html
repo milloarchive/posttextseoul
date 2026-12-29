@@ -101,6 +101,7 @@ main{display:flex;flex-direction:column}
 .ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;font-size:12px}
 .ph.sc{max-height:560px;overflow-y:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:#999 transparent}
 .ph.sc::-webkit-scrollbar{width:4px}.ph.sc::-webkit-scrollbar-thumb{background:#999}
+.yt{aspect-ratio:16/9;background:#111}.yt iframe{display:block;width:100%;height:100%;border:0}
 .intro .pl b{font-weight:800}
 .ctl button{width:44px;height:36px;border:1px solid #999;background:#fff;cursor:pointer;font-size:14px}
 .ctl button:hover{border-color:var(--ink)}
@@ -168,6 +169,8 @@ footer{border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-conte
 {
 const IG="https://www.instagram.com/posttext.seoul/";
 const MAIL="head@posttextseoul.com";
+const YTL="PLDizVkwA5ZOY";
+const YTM="https://music.youtube.com/playlist?list="+YTL;
 const LS=["ko","ja","zh","en"];
 let L="ko";
 const t=x=>Array.isArray(x)?x[LS.indexOf(L)]:x;
@@ -211,8 +214,8 @@ const MENU=[
  {h:"Dessert",items:[
   M("티라미수 베린","ティラミス ヴェリーヌ","提拉米苏杯","tiramisu verrine",6.5),
   M("딸기 크림치즈 베린","いちごクリームチーズ ヴェリーヌ","草莓奶油奶酪杯","strawberry cream cheese verrine",6.5),
-  M("치즈 테린느","チーズテリーヌ","芝士法式冻糕","cheese terrine"),
-  M("말차 테린느","抹茶テリーヌ","抹茶法式冻糕","matcha terrine")]}
+  M("치즈 테린느","チーズテリーヌ","芝士法式冻糕","cheese terrine",7.0),
+  M("말차 테린느","抹茶テリーヌ","抹茶法式冻糕","matcha terrine",7.0)]}
 ];
 const img=it=>`images/menu/${it.n[3].replace(/ \(.*/,"").replace(/ /g,"-")}.webp`;
 const pr=p=>p.toFixed(1);
@@ -262,13 +265,9 @@ const V={
   panel("Coffee",G.slice(0,2))+panel("Objects",G.slice(2)))},
 
  music:()=>page("Music",
-  `<p>${t(["posttext 매장에 흐르는 음악을 시간대별 플레이리스트로 나눴습니다. 매장에서 들은 곡을 집에서도 이어 들어 보세요.","posttext の店内に流れる音楽を、時間帯ごとのプレイリストにまとめました。お店で聴いた曲を、ご自宅でも続けてお楽しみください。","我们将 posttext 店内播放的音乐按时段整理成歌单。在店里听到的歌，回家也能继续听。","The music playing at posttext, sorted into playlists by time of day. Keep listening at home to what you heard in the shop."])}</p>
-   <a class="btn" href="https://open.spotify.com/" target="_blank" rel="noopener">${t(["Spotify에서 듣기","Spotifyで聴く","在 Spotify 收听","Listen on Spotify"])}</a>`,
-  panel("Playlist",[
-    {n:["Morning Note","Morning Note","Morning Note","Morning Note"],s:"11:00–15:00",r:["24곡","24曲","24首","24 tracks"]},
-    {n:["Afternoon Text","Afternoon Text","Afternoon Text","Afternoon Text"],s:"15:00–18:00",r:["20곡","20曲","20首","20 tracks"]},
-    {n:["Evening Post","Evening Post","Evening Post","Evening Post"],s:"18:00–21:00",r:["22곡","22曲","22首","22 tracks"]}],
-    pics([{n:["오전","午前","上午","Morning"]},{n:["오후","午後","下午","Afternoon"]},{n:["저녁","夜","晚上","Evening"]}]))),
+  `<p>${t(["posttext 매장에 흐르는 음악을 플레이리스트로 담았습니다. 매장의 분위기를 음악으로 먼저 만나보세요.","posttext の店内に流れる音楽を、プレイリストにまとめました。お店の雰囲気を、まずは音楽でお楽しみください。","我们将 posttext 店内播放的音乐整理成歌单。先从音乐感受店里的氛围吧。","The music playing at posttext, gathered in a playlist. Hear the mood of our store before you step inside."])}</p>
+   <a class="btn" href="${YTM}" target="_blank" rel="noopener">${t(["YouTube Music에서 듣기","YouTube Musicで聴く","在 YouTube Music 收听","Open in YouTube Music"])}</a>`,
+  `<section class="sl"><h2>Anguk</h2><div class="yt"><iframe src="https://www.youtube.com/embed/videoseries?list=${YTL}&rel=0&hl=${{ko:"ko",ja:"ja",zh:"zh-CN",en:"en"}[L]}" title="posttext Anguk playlist" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></section>`),
 
  archives:()=>page("Archives",
   `<p>${t(["posttext에서 있었던 일들을 기록합니다. 오픈, 시즌 메뉴, 협업과 작은 행사까지 차곡차곡 붙여 둡니다.","posttext での出来事を記録しています。オープン、季節のメニュー、コラボや小さなイベントまで、一つずつ貼っていきます。","记录 posttext 发生的点点滴滴。从开业、季节菜单，到合作与小型活动，一一贴上留存。","A record of what happens at posttext: openings, seasonal menus, collaborations and small events, posted one by one."])}</p>`,
@@ -340,6 +339,7 @@ const views=["brand","menu","location","goods","music","archives","recruit"];
 let cur="home";
 const show=(scroll=true)=>{
   const h=location.hash.slice(1);cur=views.includes(h)?h:"home";
+  if(cur!=="music")document.getElementById("v-music").innerHTML="";
   if(cur!=="home"){const keep=L;if(cur==="recruit")L="ko";document.getElementById("v-"+cur).innerHTML=V[cur]();L=keep;}
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+cur));
   document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
