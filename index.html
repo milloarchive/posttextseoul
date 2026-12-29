@@ -88,6 +88,7 @@ main{display:flex;flex-direction:column}
 .ph.mn img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#f6f5f4;margin-bottom:9px}
 .ph.mn figcaption{display:flex;justify-content:space-between;gap:10px;font-size:13px}
 .ph.mn figcaption b{font-weight:600}.ph.mn figcaption>span:last-child{flex:none;font-weight:700;white-space:nowrap}
+.tx-l{text-decoration:underline;text-underline-offset:3px}.tx-l:hover{color:var(--sub)}
 .gd{grid-template-columns:1fr;gap:20px}
 .gd .ls span{white-space:nowrap!important}.gd .ls small{margin-left:6px}
 .gd .ph{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -198,6 +199,7 @@ footer{border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-conte
 {
 const IG="https://www.instagram.com/posttext.seoul/";
 const MAIL="head@posttextseoul.com";
+const TUM='<a class="tx-l" href="https://www.instagram.com/tumerics_archive/" target="_blank" rel="noopener">@tumerics_archive</a>';
 const YTL="PLDizVkwA5ZOY";
 const YTM="https://music.youtube.com/playlist?list="+YTL;
 const LS=["ko","ja","zh","en"];
@@ -288,7 +290,7 @@ const V={
   +slider("",3,["찾아오는 길","アクセス","交通指南","How to get here"],1)),
 
  goods:()=>page("Goods",
-  `<p>${t(["posttext 크루가 매장에서 함께 쓰는 티셔츠와 볼 캡, 그리고 포스트텍스트의 브랜드 아이덴티티를 온전히 담아낸 @tumerics_archive의 디자인 세라믹 컵을 소개합니다.","posttext のクルーが店内で愛用している Tシャツとボールキャップ、そして posttext のブランドアイデンティティをそのまま形にした @tumerics_archive デザインのセラミックカップをご紹介します。","介绍 posttext 团队在店内使用的 T 恤与棒球帽，以及由 @tumerics_archive 设计、完整呈现 posttext 品牌理念的陶瓷杯。","The T-shirt and ball cap our crew wears in the shop, and a ceramic cup designed by @tumerics_archive that fully captures the posttext brand identity."])}</p>
+  `<p>${t([`posttext 크루가 매장에서 함께 쓰는 티셔츠와 볼 캡, 그리고 포스트텍스트의 브랜드 아이덴티티를 온전히 담아낸 ${TUM}의 디자인 세라믹 컵을 소개합니다.`,`posttext のクルーが店内で愛用している Tシャツとボールキャップ、そして posttext のブランドアイデンティティをそのまま形にした ${TUM} デザインのセラミックカップをご紹介します。`,`介绍 posttext 团队在店内使用的 T 恤与棒球帽，以及由 ${TUM} 设计、完整呈现 posttext 品牌理念的陶瓷杯。`,`The T-shirt and ball cap our crew wears in the shop, and a ceramic cup designed by ${TUM} that fully captures the posttext brand identity.`])}</p>
    <p>${t(["현재 모든 굿즈는 매장에서만 판매하며, 한정 수량으로 준비되어 있습니다.","現在、すべてのグッズは店舗のみでの販売で、数量限定でご用意しています。","目前所有周边仅在门店销售，数量有限。","All goods are currently sold in-store only and available in limited quantities."])}</p>`,
   panel("Object",[
     nm(["POSTTEXT 크루 티셔츠 [네이비]","POSTTEXT クルー Tシャツ [ネイビー]","POSTTEXT Crew T恤 [藏青色]","POSTTEXT Crew T-Shirt [Navy]"],48000),
