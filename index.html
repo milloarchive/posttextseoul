@@ -59,8 +59,10 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .view{display:none}
 .view.on{display:block}
 main{display:flex;flex-direction:column}
-#v-home.on{display:grid;place-items:center;flex:1;min-height:320px}
-#v-home svg{width:150px;height:auto;display:block}
+#v-home.on{display:block;flex:1;min-height:420px;position:relative;overflow:hidden}
+#v-home h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.mb{position:absolute;inset:0;display:flex;will-change:transform}
+.mb img{flex:0 0 calc(100%/var(--n,4));width:calc(100%/var(--n,4));height:100%;object-fit:cover;display:block;border-right:4px solid var(--bg)}
 .ttl{border-bottom:1px solid var(--ink);padding:16px 24px}
 .ttl h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
 .lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding:20px 24px 48px}
@@ -128,6 +130,12 @@ html[lang=ja] .gd .ls small{display:block;margin:0}html[lang=ja] .gd figcaption{
 @media(max-width:620px){.player{grid-template-columns:1fr;height:auto}.pl-now{padding:20px 20px 16px}.yt{margin-inline:auto}.np{text-align:center}.ct{margin-top:8px}.pl-ls{height:372px;border-left:0;border-top:1px solid #2b2b2b}}
 .intro .pl b{font-weight:800}
 .ctl button{width:44px;height:36px;border:1px solid #999;background:#fff;cursor:pointer;font-size:14px}
+.dr{margin:0;border-top:1px solid #9a9a9a}.dr>div{display:grid;grid-template-columns:minmax(0,232px) minmax(0,1fr);gap:8px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dr dt{font-weight:700;display:flex;align-items:flex-start;gap:7px}.dr dd{margin:0}
+.l3{flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:#ef7c1c;color:#fff;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:800;line-height:1}
+@media(max-width:620px){.dr>div{grid-template-columns:1fr;padding:14px 0}}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.hd h2{margin:0}.hd .ctl{margin:0;gap:6px}
+.lp .trk img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .ctl button:hover{border-color:var(--ink)}
 
 .opt{margin-top:14px;font-size:12px}.opt div{display:flex;justify-content:space-between;padding:2px 0}
@@ -160,14 +168,13 @@ html[lang=ja] .gd .ls div{font-size:min(13px,3.1vw)}
 .sl.big .trk i{height:auto;aspect-ratio:4/3}
 .btn{margin:0 4px 8px 0;padding:0 12px}
 body>footer{padding:14px 16px;flex-direction:column;align-items:flex-start}
-#v-home svg{width:128px}
 .job h2{font-size:17px}
 }
 
 @media(max-width:620px){.pn,.jg{grid-template-columns:1fr;gap:18px}.jd{grid-template-columns:1fr}}
 </style>
 <main>
-  <section id="v-home" class="view on" aria-label="posttext"><svg viewBox="0 0 838 217" role="img" aria-label="posttext"><use href="#lg"/></svg></section>
+  <section id="v-home" class="view on" aria-label="posttext"><h1>posttext 포스트텍스트</h1><div class="mb" id="mb"></div></section>
   <section id="v-brand" class="view"></section>
   <section id="v-menu" class="view"></section>
   <section id="v-location" class="view"></section>
@@ -199,6 +206,7 @@ footer{border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-conte
 {
 const IG="https://www.instagram.com/posttext.seoul/";
 const MAIL="head@posttextseoul.com";
+const IGL='<a class="tx-l" href="'+IG+'" target="_blank" rel="noopener">@posttext.seoul</a>';
 const TUM='<a class="tx-l" href="https://www.instagram.com/tumerics_archive/" target="_blank" rel="noopener">@tumerics_archive</a>';
 const YTL="PLDizVkwA5ZOY";
 const YTM="https://music.youtube.com/playlist?list="+YTL;
@@ -261,6 +269,8 @@ const menuPanel=c=>{
   return `<article class="pn"><div><h2>${c.h}</h2><div class="ls">${rows}</div>${opt}</div>${shots}</article>`;
 };
 const slider=(h,n,cap,big)=>`<section class="sl${big?" big":""}">${h?`<h2>${h}</h2>`:""}<div class="sw"><div class="trk">${Array.from({length:n},(_,i)=>`<figure><i>${t(C.ph)}<b>${t(cap)} ${i+1}</b></i></figure>`).join("")}</div></div><div class="ctl"><button type="button" class="pv" aria-label="이전">←</button><span class="no">1 / ${n}</span><button type="button" class="nx" aria-label="다음">→</button></div></section>`;
+/* 사진 슬라이더: 앞뒤 끝이 이어져 계속 순환 */
+const photos=(h,srcs,cap)=>`<section class="sl lp"><div class="hd"><h2>${h}</h2><div class="ctl"><button type="button" class="pv" aria-label="${t(["이전","前へ","上一张","Previous"])}">←</button><button type="button" class="nx" aria-label="${t(["다음","次へ","下一张","Next"])}">→</button></div></div><div class="sw"><div class="trk">${[srcs[srcs.length-1],...srcs,srcs[0]].map((s,i)=>`<figure${i===0||i>srcs.length?' aria-hidden="true"':""}><img src="${s}" alt="${t(cap)} ${(i+srcs.length-1)%srcs.length+1}" width="1800" height="1200"></figure>`).join("")}</div></div></section>`;
 const V={
  brand:()=>page("Brand Information",
   `<p>${t(["posttext는 '쓰고, 붙인다'는 뜻과 같이 포스트잇에 적힌 짧은 문장과 일상 속 작은 기록에서 영감을 얻어 출발한 카페입니다. 하루 사이에 짧은 메모를 붙이듯, 일상 어디서든 쉽게 찾고 편하게 머무를 수 있는 독보적인 공간을 만듭니다.","posttextは「書いて、貼る」という意味のとおり、付箋に書かれた短い一文や日常の小さな記録から着想を得て生まれたカフェです。一日の合間に短いメモを貼るように、日常のどこでも気軽に見つけ、心地よく過ごせる唯一無二の空間をつくります。","正如“写下，贴上”之意，posttext 是一家从便利贴上的短句与日常中的小小记录汲取灵感而诞生的咖啡馆。就像在一天之中贴上一张小便签，我们打造一个在日常中随处可寻、让人自在停留的独一无二的空间。","True to its name, “write it, then post it,” posttext is a cafe inspired by short lines on sticky notes and the small records of everyday life. Like a quick note stuck between the moments of your day, we create a one-of-a-kind place that is easy to find and easy to stay in."])}</p>
@@ -282,11 +292,15 @@ const V={
    <a class="btn" href="https://naver.me/GArpmKBl" target="_blank" rel="noopener">${t(["네이버 지도","NAVERマップ","NAVER 地图","Naver Map"])}</a>
    <a class="btn" href="https://place.map.kakao.com/1755327611" target="_blank" rel="noopener">${t(["카카오 맵","カカオマップ","Kakao 地图","Kakao Map"])}</a>
    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%ED%8F%AC%EC%8A%A4%ED%8A%B8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EC%95%88%EA%B5%AD%EC%A0%90&query_place_id=ChIJxZarRRSjfDURvXJlPWq5Q14" target="_blank" rel="noopener">Google Maps</a>`,
-  slider("Anguk",10,["매장 이미지","店舗イメージ","门店图片","Store image"])
-  +`<section class="sl"><h2>Directions</h2><div class="ls" style="max-width:520px;margin-bottom:22px">${[
-    {n:["지하철","地下鉄","地铁","Subway"],s:["3호선 안국역 인근","3号線 安国駅の近く","3号线 安国站附近","Near Anguk Station, Line 3"]},
-    {n:["버스","バス","公交","Bus"],s:["노선 정보 입력 예정","路線情報は準備中","线路信息待更新","Route info coming soon"]},
-    {n:["주차","駐車場","停车","Parking"],s:["주차 공간 없음","駐車場なし","无停车位","No parking"]}].map(r=>`<div><span><b>${t(r.n)}</b></span><span style="font-weight:400;white-space:normal;text-align:right">${t(r.s)}</span></div>`).join("")}</div></section>`
+  photos("Anguk",[1,2,3,4].map(i=>`images/store/${i}.webp`),["매장 이미지","店舗イメージ","门店图片","Store image"])
+  +`<section class="sl"><h2>Directions</h2><dl class="dr">${[
+    {k:`<i class="l3" aria-hidden="true">3</i>${t(["지하철 3호선 안국역","地下鉄3号線 安国駅","地铁3号线 安国站","Subway Line 3, Anguk Station"])}`,
+     v:["안국역 1번 출구에서 도보 5분 거리에 있습니다.<br>1번 출구로 나와 정독도서관 방향으로 직진하시면, 덕성여고 후문 바로 맞은편에 있습니다.","安国駅1番出口から徒歩5分です。<br>1番出口を出て正読図書館方面へ直進すると、徳成女子高校の裏門のすぐ向かいにあります。","从安国站1号出口步行约5分钟。<br>出1号出口后朝正读图书馆方向直行，就在德成女子高中后门正对面。","A 5-minute walk from Exit 1 of Anguk Station.<br>From Exit 1, walk straight toward Jeongdok Public Library. We are directly across from the back gate of Duksung Girls' High School."]},
+    {k:t(["주차 안내","駐車場のご案内","停车指南","Parking"]),
+     v:["별도의 주차 공간은 제공하지 않습니다.<br>도보 2분 거리에 있는 정독도서관 주차장을 이용하실 수 있습니다.","専用の駐車場はございません。<br>徒歩2分の正読図書館の駐車場をご利用いただけます。","本店不提供专用停车位。<br>可使用步行2分钟即到的正读图书馆停车场。","We do not have our own parking.<br>You can park at Jeongdok Public Library, a 2-minute walk away."]},
+    {k:t(["대관 및 자리 안내","貸切・お席のご案内","包场及座位咨询","Private hire and seating"]),
+     v:[`대관 문의와 현장 상황에 따른 자리 안내가 가능합니다.<br>유선 전화 또는 인스타그램 ${IGL} DM으로 문의해 주시면 확인 후 안내해 드리겠습니다.`,`貸切のご相談や、店内の状況に応じたお席のご案内が可能です。<br>お電話または Instagram ${IGL} のDMでお問い合わせいただければ、確認のうえご案内いたします。`,`可咨询包场，也可根据现场情况为您安排座位。<br>请通过电话或 Instagram ${IGL} 私信联系我们，确认后将为您答复。`,`We take private hire enquiries and can let you know about seating depending on the day.<br>Call us or send a DM to ${IGL} on Instagram and we will get back to you.`]}
+    ].map(x=>`<div><dt>${x.k}</dt><dd>${t(x.v)}</dd></div>`).join("")}</dl></section>`
   +slider("",3,["찾아오는 길","アクセス","交通指南","How to get here"],1)),
 
  goods:()=>page("Goods",
@@ -365,8 +379,20 @@ const V={
 };
 
 document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".ctl button");if(!b)return;const sw=b.closest(".sl").querySelector(".sw");sw.scrollBy({left:(b.classList.contains("nx")?1:-1)*sw.clientWidth,behavior:"smooth"})});
-document.querySelector("main").addEventListener("scroll",e=>{const sw=e.target;if(!sw.classList||!sw.classList.contains("sw"))return;const n=sw.querySelectorAll("figure").length;const i=Math.round(sw.scrollLeft/sw.clientWidth)+1;sw.closest(".sl").querySelector(".no").textContent=Math.min(i,n)+" / "+n},true);
+document.querySelector("main").addEventListener("scroll",e=>{const sw=e.target;if(!sw.classList||!sw.classList.contains("sw"))return;const n=sw.querySelectorAll("figure").length;const i=Math.round(sw.scrollLeft/sw.clientWidth)+1;if(sw.closest(".lp")){clearTimeout(sw._t);sw._t=setTimeout(()=>{const w=sw.clientWidth;if(!w)return;const k=Math.round(sw.scrollLeft/w);if(k===0||k===n-1)sw.scrollTo({left:(k===0?n-2:1)*w,behavior:"instant"})},140);return}sw.closest(".sl").querySelector(".no").textContent=Math.min(i,n)+" / "+n},true);
 document.addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;const sw=document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".sl")?.querySelector(".sw");if(sw)sw.scrollBy({left:(e.key==="ArrowRight"?1:-1)*sw.clientWidth,behavior:"smooth"})});
+/* 메인 배너: 0~9번 순서대로 2초마다 한 장씩, 끝나면 0번으로 이어짐 (시간은 BANNER_MS 에서 변경) */
+const BANNER_MS=2000,BANNER_N=10;
+{const mb=document.getElementById("mb"),home=mb.parentElement;let k=0,n=0;
+ mb.innerHTML=Array.from({length:BANNER_N*2},(_,i)=>`<img src="images/main/${i%BANNER_N}.webp" alt="${i<BANNER_N?"posttext 안국점 "+(i+1):""}"${i<BANNER_N?"":' aria-hidden="true"'} width="1000" height="1500">`).join("");
+ const put=a=>{mb.style.transition=a?"transform .8s cubic-bezier(.65,0,.25,1)":"none";mb.style.transform=`translate3d(${-k*100/n}%,0,0)`};
+ const fit=()=>{const w=home.clientWidth,h=home.clientHeight;if(!w||!h)return;n=Math.min(6,Math.max(1,Math.round(w/(h*2/3))));home.style.setProperty("--n",n);put(false)};
+ new ResizeObserver(fit).observe(home);
+ setInterval(()=>{if(!n||document.hidden||!home.classList.contains("on"))return;
+  if(k>=BANNER_N){k=0;put(false);mb.getBoundingClientRect()}
+  const next=mb.children[k+n];if(next&&!next.complete)return;
+  k++;put(!matchMedia("(prefers-reduced-motion:reduce)").matches)},BANNER_MS);
+}
 const views=["brand","menu","location","goods","music","archives","recruit"];
 let cur="home";
 const show=(scroll=true)=>{
@@ -379,6 +405,7 @@ const show=(scroll=true)=>{
     L=keep;}
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+cur));
   document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  document.querySelectorAll("#v-"+cur+" .lp .sw").forEach(s=>s.scrollTo({left:s.clientWidth,behavior:"instant"}));
   if(scroll)window.scrollTo(0,0);
 };
 const setLang=l=>{
