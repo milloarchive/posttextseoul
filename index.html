@@ -88,6 +88,13 @@ main{display:flex;flex-direction:column}
 .ph.mn img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#f6f5f4;margin-bottom:9px}
 .ph.mn figcaption{display:flex;justify-content:space-between;gap:10px;font-size:13px}
 .ph.mn figcaption b{font-weight:600}.ph.mn figcaption>span:last-child{flex:none;font-weight:700;white-space:nowrap}
+.gd{grid-template-columns:1fr;gap:20px}
+.gd .ls span{white-space:nowrap!important}.gd .ls small{margin-left:6px}
+.gd .ph{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gd figure{container-type:inline-size}
+.gd figcaption{white-space:nowrap;font-size:clamp(9px,6.4cqw,12px);line-height:1.5}.gd .ph figcaption small{font-size:.9em}
+html[lang=ja] .gd .ls small{display:block;margin:0}html[lang=ja] .gd figcaption{white-space:normal}
+@media(min-width:1500px){.gd{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:32px}}
 .cnt{font-size:12px;margin:14px 0 0}
 .sl h2{margin:0 0 12px;font-size:22px;font-weight:800;letter-spacing:-.02em}
 .sl+.sl{margin-top:28px}
@@ -143,6 +150,10 @@ main{display:flex;flex-direction:column}
 .ph{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .ph.mn{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
 .ph i{font-size:10px}
+.gd .ph{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+.gd .ls small{display:block;margin:0}
+.gd .ls div{font-size:min(13px,3.45vw)}
+html[lang=ja] .gd .ls div{font-size:min(13px,3.1vw)}
 .trk i{height:auto;aspect-ratio:4/3;min-height:0}
 .sl.big .trk i{height:auto;aspect-ratio:4/3}
 .btn{margin:0 4px 8px 0;padding:0 12px}
@@ -276,12 +287,12 @@ const V={
   +slider("",3,["찾아오는 길","アクセス","交通指南","How to get here"],1)),
 
  goods:()=>page("Goods",
-  `<p>${t(["posttext 크루가 매장에서 함께 쓰는 티셔츠와 볼 캡, 세라믹 컵을 소개합니다.","posttext のクルーが店内で愛用している Tシャツ、ボールキャップ、セラミックカップをご紹介します。","介绍 posttext 团队在店内使用的 T 恤、棒球帽与陶瓷杯。","The T-shirt, ball cap and ceramic cup our crew uses in the shop."])}</p>
-   <p>${t(["현재 모든 굿즈는 한정 수량으로 매장에서만 판매합니다.","現在、すべてのグッズは数量限定で、店舗でのみ販売しています。","目前所有周边均为限量商品，仅在门店销售。","All goods are currently sold in limited quantities, in-store only."])}</p>`,
+  `<p>${t(["posttext 크루가 매장에서 함께 쓰는 티셔츠와 볼 캡, 그리고 포스트텍스트의 브랜드 아이덴티티를 온전히 담아낸 @tumerics_archive의 디자인 세라믹 컵을 소개합니다.","posttext のクルーが店内で愛用している Tシャツとボールキャップ、そして posttext のブランドアイデンティティをそのまま形にした @tumerics_archive デザインのセラミックカップをご紹介します。","介绍 posttext 团队在店内使用的 T 恤与棒球帽，以及由 @tumerics_archive 设计、完整呈现 posttext 品牌理念的陶瓷杯。","The T-shirt and ball cap our crew wears in the shop, and a ceramic cup designed by @tumerics_archive that fully captures the posttext brand identity."])}</p>
+   <p>${t(["현재 모든 굿즈는 매장에서만 판매하며, 한정 수량으로 준비되어 있습니다.","現在、すべてのグッズは店舗のみでの販売で、数量限定でご用意しています。","目前所有周边仅在门店销售，数量有限。","All goods are currently sold in-store only and available in limited quantities."])}</p>`,
   panel("Object",[
     nm(["POSTTEXT 크루 티셔츠 [네이비]","POSTTEXT クルー Tシャツ [ネイビー]","POSTTEXT Crew T恤 [藏青色]","POSTTEXT Crew T-Shirt [Navy]"],48000),
     nm(["POSTTEXT 크루 볼 캡 [네이비]","POSTTEXT クルー ボールキャップ [ネイビー]","POSTTEXT Crew 棒球帽 [藏青色]","POSTTEXT Crew Ball Cap [Navy]"],45000),
-    nm(["POSTTEXT 세라믹 컵 [아이보리]","POSTTEXT セラミックカップ [アイボリー]","POSTTEXT 陶瓷杯 [象牙白]","POSTTEXT Ceramic Cup [Ivory]"],48000)])),
+    nm(["POSTTEXT 세라믹 컵 [아이보리]","POSTTEXT セラミックカップ [アイボリー]","POSTTEXT 陶瓷杯 [象牙白]","POSTTEXT Ceramic Cup [Ivory]"],48000)]).replace('class="pn"','class="pn gd"')),
 
  music:()=>page("Music",
   `<p>${t(["posttext 매장에 흐르는 음악을 플레이리스트로 담았습니다. 매장의 분위기를 음악으로 먼저 만나보세요.","posttext の店内に流れる音楽を、プレイリストにまとめました。お店の雰囲気を、まずは音楽でお楽しみください。","我们将 posttext 店内播放的音乐整理成歌单。先从音乐感受店里的氛围吧。","The music playing at posttext, gathered in a playlist. Hear the mood of our store before you step inside."])}</p>
