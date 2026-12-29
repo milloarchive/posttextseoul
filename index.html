@@ -101,7 +101,23 @@ main{display:flex;flex-direction:column}
 .ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;font-size:12px}
 .ph.sc{max-height:560px;overflow-y:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:#999 transparent}
 .ph.sc::-webkit-scrollbar{width:4px}.ph.sc::-webkit-scrollbar-thumb{background:#999}
-.yt{aspect-ratio:16/9;background:#111}.yt iframe{display:block;width:100%;height:100%;border:0}
+.player{background:#141414;color:#fff;display:grid;grid-template-columns:248px minmax(0,1fr);height:452px;max-width:820px}
+.pl-now{padding:20px;display:flex;flex-direction:column}
+.yt{width:208px;height:208px;background:#000;margin-bottom:16px;flex:none}.yt iframe,.yt div{display:block;width:100%;height:100%;border:0}
+.np{min-height:44px}.np b,.np small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.np b{font-size:15px;font-weight:700}.np small{font-size:12.5px;color:#a9a9a9}
+.bar{padding:9px 0 7px;cursor:pointer;margin-top:8px}.bar::before{content:"";display:block;height:2px;background:#454545}.bar i{display:block;height:2px;width:0;background:#fff;margin-top:-2px}
+.tm{display:flex;justify-content:space-between;font-size:11px;color:#a9a9a9;font-variant-numeric:tabular-nums}
+.ct{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:auto}
+.ct button{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:#fff;cursor:pointer;padding:0;border-radius:50%}.ct svg{width:22px;height:22px;fill:currentColor}
+.ct .pp{background:#fff;color:#111}.ct .b,.player.on .ct .a{display:none}.player.on .ct .b{display:block}
+.pl-ls{list-style:none;margin:0;padding:8px;overflow-y:auto;position:relative;border-left:1px solid #2b2b2b;scrollbar-width:thin;scrollbar-color:#555 transparent}
+.pl-ls button{width:100%;display:flex;align-items:center;gap:12px;padding:7px 10px;background:none;border:0;color:#fff;text-align:left;cursor:pointer;font-size:13px}
+.pl-ls button:hover,.pl-ls [aria-current]{background:#272727}
+.pl-ls img{width:44px;height:44px;object-fit:cover;flex:none;background:#2b2b2b}
+.pl-ls .tx{flex:1}.pl-ls b,.pl-ls small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.45}.pl-ls b{font-weight:600}.pl-ls small{font-size:12px;color:#a9a9a9}
+.pl-ls time{font-size:12px;color:#a9a9a9;font-variant-numeric:tabular-nums}.pl-ls .no{opacity:.35}
+.player button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+@media(max-width:620px){.player{grid-template-columns:1fr;height:auto}.pl-now{padding:20px 20px 16px}.yt{margin-inline:auto}.np{text-align:center}.ct{margin-top:8px}.pl-ls{height:372px;border-left:0;border-top:1px solid #2b2b2b}}
 .intro .pl b{font-weight:800}
 .ctl button{width:44px;height:36px;border:1px solid #999;background:#fff;cursor:pointer;font-size:14px}
 .ctl button:hover{border-color:var(--ink)}
@@ -165,6 +181,7 @@ footer{border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-conte
   <span id="biz"></span>
 </footer>
 
+<script src="player.js?v=1"></script>
 <script>
 {
 const IG="https://www.instagram.com/posttext.seoul/";
@@ -248,9 +265,9 @@ const V={
   `<h3>${t(["posttext 안국점","posttext 安国店","posttext 安国店","posttext Anguk"])}</h3><p>${t(C.addr)}</p>
    <h3>OPENING HOURS</h3><p>${C.hours}</p>
    <h3>CONTACT</h3><p>${MAIL}<br>instagram@posttext.seoul</p>
-   <a class="btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%9C%A4%EB%B3%B4%EC%84%A0%EA%B8%B8%2048" target="_blank" rel="noopener">${t(["네이버 지도","NAVERマップ","NAVER 地图","Naver Map"])}</a>
-   <a class="btn" href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%9C%A4%EB%B3%B4%EC%84%A0%EA%B8%B8%2048" target="_blank" rel="noopener">${t(["카카오 맵","カカオマップ","Kakao 地图","Kakao Map"])}</a>
-   <a class="btn" href="https://www.google.com/maps/search/?api=1&query=48+Yunboseon-gil+Jongno-gu+Seoul" target="_blank" rel="noopener">Google Maps</a>`,
+   <a class="btn" href="https://map.naver.com/p/entry/place/3463515361" target="_blank" rel="noopener">${t(["네이버 지도","NAVERマップ","NAVER 地图","Naver Map"])}</a>
+   <a class="btn" href="https://place.map.kakao.com/1755327611" target="_blank" rel="noopener">${t(["카카오 맵","カカオマップ","Kakao 地图","Kakao Map"])}</a>
+   <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%ED%8F%AC%EC%8A%A4%ED%8A%B8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EC%95%88%EA%B5%AD%EC%A0%90&query_place_id=ChIJxZarRRSjfDURvXJlPWq5Q14" target="_blank" rel="noopener">Google Maps</a>`,
   slider("Anguk",10,["매장 이미지","店舗イメージ","门店图片","Store image"])
   +`<section class="sl"><h2>Directions</h2><div class="ls" style="max-width:520px;margin-bottom:22px">${[
     {n:["지하철","地下鉄","地铁","Subway"],s:["3호선 안국역 인근","3号線 安国駅の近く","3号线 安国站附近","Near Anguk Station, Line 3"]},
@@ -258,16 +275,18 @@ const V={
     {n:["주차","駐車場","停车","Parking"],s:["주차 공간 없음","駐車場なし","无停车位","No parking"]}].map(r=>`<div><span><b>${t(r.n)}</b></span><span style="font-weight:400;white-space:normal;text-align:right">${t(r.s)}</span></div>`).join("")}</div></section>`
   +slider("",3,["찾아오는 길","アクセス","交通指南","How to get here"],1)),
 
- goods:()=>{const G=[nm(["원두 200g","コーヒー豆 200g","咖啡豆 200g","Coffee beans 200g"],18000),nm(["드립백 10입","ドリップバッグ 10個入","挂耳包 10入","Drip bags, 10 pack"],15000),nm(["머그","マグカップ","马克杯","Mug"],22000),nm(["텀블러","タンブラー","随行杯","Tumbler"],32000)];
-  return page("Goods",
-  `<p>${t(["매장에서 쓰는 원두와 드립백, 일상에서 함께 쓰는 머그와 텀블러를 소개합니다.","店で使っているコーヒー豆やドリップバッグ、日常に寄り添うマグやタンブラーをご紹介します。","介绍店内使用的咖啡豆与挂耳包，以及日常使用的马克杯与随行杯。","Beans and drip bags we use in the shop, plus mugs and tumblers for every day."])}</p>
+ goods:()=>page("Goods",
+  `<p>${t(["posttext 크루가 매장에서 함께 쓰는 티셔츠와 볼 캡, 세라믹 컵을 소개합니다.","posttext のクルーが店内で愛用している Tシャツ、ボールキャップ、セラミックカップをご紹介します。","介绍 posttext 团队在店内使用的 T 恤、棒球帽与陶瓷杯。","The T-shirt, ball cap and ceramic cup our crew uses in the shop."])}</p>
    <p>${t(["현재 모든 굿즈는 매장에서만 판매합니다.","現在、すべてのグッズは店舗でのみ販売しています。","目前所有周边仅在门店销售。","All goods are currently sold in-store only."])}</p>`,
-  panel("Coffee",G.slice(0,2))+panel("Objects",G.slice(2)))},
+  panel("Object",[
+    nm(["POSTTEXT 크루 티셔츠 [네이비]","POSTTEXT クルー Tシャツ [ネイビー]","POSTTEXT Crew T恤 [藏青色]","POSTTEXT Crew T-Shirt [Navy]"],48000),
+    nm(["POSTTEXT 크루 볼 캡 [네이비]","POSTTEXT クルー ボールキャップ [ネイビー]","POSTTEXT Crew 棒球帽 [藏青色]","POSTTEXT Crew Ball Cap [Navy]"],45000),
+    nm(["POSTTEXT 세라믹 컵 [아이보리]","POSTTEXT セラミックカップ [アイボリー]","POSTTEXT 陶瓷杯 [象牙白]","POSTTEXT Ceramic Cup [Ivory]"],48000)])),
 
  music:()=>page("Music",
   `<p>${t(["posttext 매장에 흐르는 음악을 플레이리스트로 담았습니다. 매장의 분위기를 음악으로 먼저 만나보세요.","posttext の店内に流れる音楽を、プレイリストにまとめました。お店の雰囲気を、まずは音楽でお楽しみください。","我们将 posttext 店内播放的音乐整理成歌单。先从音乐感受店里的氛围吧。","The music playing at posttext, gathered in a playlist. Hear the mood of our store before you step inside."])}</p>
    <a class="btn" href="${YTM}" target="_blank" rel="noopener">${t(["YouTube Music에서 듣기","YouTube Musicで聴く","在 YouTube Music 收听","Open in YouTube Music"])}</a>`,
-  `<section class="sl"><h2>Anguk</h2><div class="yt"><iframe src="https://www.youtube.com/embed/videoseries?list=${YTL}&rel=0&hl=${{ko:"ko",ja:"ja",zh:"zh-CN",en:"en"}[L]}" title="posttext Anguk playlist" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></section>`),
+  `<section class="sl"><h2>Anguk</h2><div class="player" id="player"><div class="pl-now"><div class="yt"><div></div></div><div class="np"><b></b><small></small></div><div class="bar"><i></i></div><div class="tm"><span class="t1">0:00</span><span class="t2">0:00</span></div><div class="ct"><button type="button" class="pr" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></svg></button><button type="button" class="pp" aria-label="Play"><svg class="a" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button type="button" class="nx" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button></div></div><ol class="pl-ls"></ol></div></section>`),
 
  archives:()=>page("Archives",
   `<p>${t(["posttext에서 있었던 일들을 기록합니다. 오픈, 시즌 메뉴, 협업과 작은 행사까지 차곡차곡 붙여 둡니다.","posttext での出来事を記録しています。オープン、季節のメニュー、コラボや小さなイベントまで、一つずつ貼っていきます。","记录 posttext 发生的点点滴滴。从开业、季节菜单，到合作与小型活动，一一贴上留存。","A record of what happens at posttext: openings, seasonal menus, collaborations and small events, posted one by one."])}</p>`,
@@ -339,8 +358,12 @@ const views=["brand","menu","location","goods","music","archives","recruit"];
 let cur="home";
 const show=(scroll=true)=>{
   const h=location.hash.slice(1);cur=views.includes(h)?h:"home";
-  if(cur!=="music")document.getElementById("v-music").innerHTML="";
-  if(cur!=="home"){const keep=L;if(cur==="recruit")L="ko";document.getElementById("v-"+cur).innerHTML=V[cur]();L=keep;}
+  const pl=document.getElementById("player");
+  if(cur!=="music"&&pl){PT_PLAYER.stop();document.getElementById("v-music").innerHTML=""}
+  if(cur!=="home"){const keep=L;if(cur==="recruit")L="ko";const v=document.getElementById("v-"+cur);
+    if(cur==="music"&&pl){const d=document.createElement("div");d.innerHTML=V.music();v.querySelector(".intro").innerHTML=d.querySelector(".intro").innerHTML} /* 언어만 바꾸면 음악은 계속 */
+    else{v.innerHTML=V[cur]();if(cur==="music")PT_PLAYER.mount(document.getElementById("player"),YTL)}
+    L=keep;}
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+cur));
   document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(scroll)window.scrollTo(0,0);
