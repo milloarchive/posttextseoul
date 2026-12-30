@@ -411,10 +411,13 @@ const BANNER_MS=2000,BANNER_N=10;
   const next=mb.children[k+n];if(next&&!next.complete)return;
   k++;put(!matchMedia("(prefers-reduced-motion:reduce)").matches)},BANNER_MS);
 }
+// 주소창에는 도메인만 남김. 현재 화면은 방문 기록에 저장해 뒤로 가기·새로고침이 되고, 예전 #주소로 들어와도 열림
+let R="";
+const sync=()=>{R=location.hash.slice(1)||(history.state&&history.state.v)||"";history.replaceState({v:R},"",location.pathname)};
 const views=["brand","menu","location","goods","music","archives","recruit"];
 let cur="home";
 const show=(scroll=true)=>{
-  const h=location.hash.slice(1);cur=views.includes(h)?h:"home";
+  const h=R;cur=views.includes(h)?h:"home";
   const pl=document.getElementById("player");
   if(cur!=="music"&&pl){PT_PLAYER.stop();document.getElementById("v-music").innerHTML=""}
   {const rc=cur==="recruit",de=document.documentElement;de.classList.toggle("rc",rc);de.lang=rc?"ko":L; /* 채용은 한국어 전용 */
@@ -437,10 +440,14 @@ const setLang=l=>{
 };
 document.getElementById("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.l)});
 document.getElementById("ctb").addEventListener("click",()=>{document.getElementById("ct").innerHTML=`<a href="mailto:${MAIL}">${MAIL}</a>`});
-window.addEventListener("hashchange",()=>show());
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');
+ if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();const v=a.getAttribute("href").slice(1);if(v!==R){R=v;history.pushState({v},"",location.pathname)}show()});
+window.addEventListener("popstate",()=>{sync();show()});
 const q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();
 const map={kr:"ko",ko:"ko",jp:"ja",ja:"ja",cn:"zh",zh:"zh",en:"en"};
 let saved=null;try{saved=localStorage.getItem("pt-lang")}catch(e){}
+sync();
 setLang(map[q]||saved||"ko");
 }
 </script>
